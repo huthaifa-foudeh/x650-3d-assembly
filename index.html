@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X650 3D Assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE   work: a precise build guide for one real drone kit, calm and exact
+   IDEA    an engineering assembly sheet that runs: parts leave an ESD bench mat and lock into the X650
+   PICTURE the live 3D build, large, with leader-line callouts and subtitles
+   COLOUR  white sheet, ink, cobalt #1240e0 title strip and active marks, pale #eef2ff zones; night #0a0d18
+   TYPE    Space Grotesk 600 for part numbers and the brand line, IBM Plex Sans Arabic / Inter for text
+   LAYOUT  laptop: strip, step sheet beside the stage, transport bar under both; phone: strip, stage, controls, sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1c,#e7ebf6);--muted:light-dark(#4b5469,#9ba5bf);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d9dff1,#252e4e);--cobalt:#1240e0;--accent:light-dark(#1240e0,#7d97ff);--stage:light-dark(#e9eef9,#0c1224);--warnbg:light-dark(#fff4df,#2a2110);--warnink:light-dark(#6b4100,#ffd28c);--chip:light-dark(#f3f5fc,#151d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+:root[lang=en] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.app{display:grid;height:100%;grid-template-columns:min(400px,36vw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "sheet stage" "bar bar"}
+.top{grid-area:top;display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw);background:var(--cobalt);color:#fff}
+.brand{margin:0;font:600 19px/1.15 "Space Grotesk","Inter",sans-serif;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sub{margin:0;font-size:14px;opacity:.9}
+.grow{flex:1}
+.lang{min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.6);border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-weight:500}
+.lang:hover{background:rgba(255,255,255,.14)}
+.lang:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stage{grid-area:stage;position:relative;overflow:hidden;background:var(--stage);touch-action:none;min-height:300px}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}
+#c:active{cursor:grabbing}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lines line{stroke:var(--accent);stroke-width:1.25}
+.lines circle{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;display:none;padding:4px 9px;border-radius:7px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;will-change:transform}
+.tag[dir=ltr]{font-family:"Space Grotesk","Inter",sans-serif}
+.hint{position:absolute;top:12px;inset-inline-start:14px;margin:0;font-size:13px;color:var(--muted);pointer-events:none}
+.cap{position:absolute;inset-inline:16px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+.cap span{max-width:min(640px,100%);padding:8px 14px;border-radius:9px;background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);font-size:15px;font-weight:500;text-align:center}
+.cap span:empty{display:none}
+.tip{position:absolute;left:0;top:0;max-width:260px;padding:8px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 6px 18px rgba(10,20,60,.12)}
+.tip b{display:block;font-weight:600}
+.tip span{color:var(--muted)}
+.err{position:absolute;inset:auto 16px 45% 16px;margin:0;text-align:center}
+.sheet{grid-area:sheet;overflow:auto;padding:22px 24px 20px;border-inline-end:1px solid var(--line);background:var(--bg)}
+.no{margin:0 0 4px;color:var(--muted);font-size:14px}
+.sheet h2{margin:0 0 10px;font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:600;text-wrap:balance}
+.body{margin:0 0 6px}
+.sheet h3{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:14px}
+.chip.m{font-family:"Space Grotesk","Inter",sans-serif;direction:ltr;unicode-bidi:isolate}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.legend li{display:flex;gap:10px;align-items:center}
+.legend i{flex:none;width:22px;height:4px;border-radius:2px}
+.note{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--warnink);font-size:14px}
+.list{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:2px}
+.list button{width:100%;display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 8px;border:0;border-radius:8px;background:transparent;text-align:start;cursor:pointer;font-size:14px;color:var(--muted)}
+.list button:hover{background:var(--zone)}
+.list button:focus-visible{outline:2px solid var(--accent)}
+.list .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:600 12px/1 "Space Grotesk",sans-serif}
+.list .done .n{background:var(--zone);color:var(--accent);border-color:transparent}
+.list .cur button{color:var(--ink);background:var(--zone);font-weight:600}
+.list .cur .n{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.foot{margin:18px 0 0;font-size:13px;color:var(--muted)}
+.foot.src{margin-top:6px}
+.foot a{color:var(--accent);text-underline-offset:2px}
+.bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px max(16px,2vw);border-top:1px solid var(--line);background:var(--bg)}
+.tr{display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.ib:hover{background:var(--zone)}
+.ib.main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.ib svg{width:20px;height:20px;fill:currentColor}
+[dir=rtl] .flip svg{transform:scaleX(-1)}
+.ib:focus-visible,.pill:focus-visible,.seg:focus-visible,.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl{flex:1 1 320px;display:flex;align-items:center;gap:12px}
+.track{flex:1;display:flex;gap:3px;height:44px;align-items:center;cursor:pointer;touch-action:none}
+.seg{flex-basis:0;height:10px;border:0;padding:0;border-radius:3px;background:var(--zone);position:relative;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.seg i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--accent)}
+.seg.cur{height:16px}
+.time{font:500 14px/1 "Space Grotesk",sans-serif;color:var(--muted);white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:500}
+.pill:hover{background:var(--zone)}
+.pill[aria-pressed=true]{background:var(--zone);border-color:var(--accent);color:var(--accent)}
+.pill.sp{font-family:"Space Grotesk",sans-serif;min-width:58px}
+.exp{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:500}
+.exp input{width:110px;accent-color:var(--cobalt);direction:ltr}
+.views{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.views button{min-height:42px;padding:0 12px;border:0;background:var(--bg);cursor:pointer;font-size:14px}
+.views button+button{border-inline-start:1px solid var(--line)}
+.views button:hover{background:var(--zone)}
+@media (max-width:900px){
+ html,body{height:auto}
+ .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "bar" "sheet"}
+ .stage{height:min(64vh,600px);min-height:320px}
+ .sheet{border-inline-end:0;overflow:visible}
+ .sub{display:none}
+}
+@media (max-width:600px){
+ .brand{font-size:16px}
+ .cap{bottom:10px}
+ .cap span{font-size:14px;padding:6px 11px}
+ .hint{display:none}
+ .exp input{width:84px}
+ .tl{flex-basis:100%}
+ .bar{gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><p class="brand">Holybro X650 · Pixhawk 6X</p><p class="sub" id="sub"></p></div>
+    <span class="grow"></span>
+    <button class="lang" id="langBtn" type="button"></button>
+  </header>
+  <aside class="sheet" id="sheet">
+    <p class="no" id="stepNo"></p>
+    <h2 id="stepTitle"></h2>
+    <p class="body" id="stepBody"></p>
+    <div id="partsBox"><h3 id="partsH"></h3><div class="chips" id="parts"></div></div>
+    <div id="screwsBox"><h3 id="screwsH"></h3><div class="chips" id="screws"></div></div>
+    <div id="legendBox" hidden><h3 id="legendH"></h3><ul class="legend" id="legend"></ul></div>
+    <p class="note" id="note" hidden></p>
+    <ol class="list" id="list"></ol>
+    <p class="foot" id="foot"></p>
+    <p class="foot src"><span id="srcL"></span> <a href="https://docs.holybro.com/drone-development-kit/x650-development-kit">Holybro X650</a> · <a href="https://docs.px4.io/main/en/assembly/quick_start_pixhawk6x">PX4 Pixhawk 6X</a></p>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="c" tabindex="0" role="img"></canvas>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <p class="hint" id="hint"></p>
+    <div class="cap" aria-live="polite"><span id="cap"></span></div>
+    <div class="tip" id="tip" hidden><b id="tipN"></b><span id="tipS"></span></div>
+    <p class="err" id="err" hidden></p>
+  </main>
+  <nav class="bar" id="bar">
+    <div class="tr">
+      <button class="ib flip" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19.5 5v14L9 12z"/></svg></button>
+      <button class="ib main" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playPath" d="M7 4.5v15L19.5 12z"/></svg></button>
+      <button class="ib flip" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM4.5 5v14L15 12z"/></svg></button>
+    </div>
+    <div class="tl"><div class="track" id="track"></div><span class="time" id="time">0:00 / 0:00</span></div>
+    <div class="opts">
+      <button class="pill sp" id="speed" type="button">1×</button>
+      <button class="pill" id="lbl" type="button" aria-pressed="true"></button>
+      <button class="pill" id="xray" type="button" aria-pressed="false"></button>
+      <label class="exp"><span id="expL"></span><input id="explode" type="range" min="0" max="100" step="1" value="0"></label>
+      <button class="pill" id="auto" type="button" aria-pressed="true"></button>
+      <div class="views" id="views"><button type="button" data-v="front"></button><button type="button" data-v="top"></button><button type="button" data-v="side"></button></div>
+    </div>
+  </nav>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const backOut = x => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const D2R = Math.PI / 180;
+let lang = 'ar';
+try { const s = localStorage.getItem('x650-lang'); if (s === 'ar' || s === 'en') lang = s; } catch (e) { /* storage unavailable */ }
+
+if (!window.THREE || !THREE.OrbitControls || !THREE.RoomEnvironment) {
+  const er = $('#err'); er.hidden = false; er.textContent = 'The 3D library could not be loaded.'; return;
+}
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const Y_AXIS = V(0, 1, 0), Z_AXIS = V(0, 0, 1), ZERO = V();
+const qAxis = (ax, a) => new THREE.Quaternion().setFromAxisAngle(ax, a);
+const qX = a => qAxis(V(1, 0, 0), a), qY = a => qAxis(Y_AXIS, a);
+const IDQ = new THREE.Quaternion();
+
+/* ---------- frame geometry (metres; front is -z, right is +x) ---------- */
+const R = 0.325, PT = 0.002, YB = 0.235, GAP = 0.028;
+const YT = YB + PT + GAP, YA = YB + PT + GAP / 2, YU = YT + PT + 0.050;
+const RAIL_Y = YB - 0.016, RAIL_X = 0.035, MAT_TOP = 0.0045;
+const ANG = [Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4, -Math.PI / 4];
+const SPIN = [1, 1, -1, -1];
+const QUAD = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+const LEGQ = [[1, -1], [-1, 1], [-1, -1], [1, 1]];
+const armDir = i => V(Math.cos(ANG[i]), 0, -Math.sin(ANG[i]));
+const armLocal = (i, x, y, z) => V(x, y, z).applyAxisAngle(Y_AXIS, ANG[i]);
+const FC_Y0 = YT + PT + 0.002, FC_H = 0.0167, FC_W = 0.0524, FC_L = 0.1034;
+const PORT_Y = FC_Y0 + FC_H * 0.31;
+const PORTS = { POWER1: [-0.019, 1], IO: [-0.004, 1], FMU: [0.011, 1], TELEM1: [0.022, 1], GPS1: [-0.010, -1] };
+const portPt = k => V(PORTS[k][0], PORT_Y, PORTS[k][1] * (FC_L / 2 + 0.003));
+
+/* ---------- copy ---------- */
+const C_OR = '#ff9f0a', C_CY = '#22d3ee', C_VI = '#b388ff', C_GR = '#34c759', C_BL = '#5b7dff', C_RD = '#ff5a3c';
+const UI = {
+  ar: { sub: 'دليل التجميع ثلاثي الأبعاد', lang: 'English', langAria: 'التبديل إلى الإنجليزية',
+    step: (n, t) => `الخطوة ${n} من ${t}`, parts: 'القطع', screws: 'البراغي', legend: 'ألوان الأسلاك',
+    play: 'تشغيل', pause: 'إيقاف مؤقت', prev: 'الخطوة السابقة', next: 'الخطوة التالية', speed: 'السرعة',
+    labels: 'الأسماء', xray: 'إظهار الأسلاك', explode: 'تفكيك', auto: 'كاميرا تلقائية', front: 'أمامي', top: 'علوي', side: 'جانبي',
+    hint: 'اسحب لتدوير المشهد، واستخدم العجلة أو إصبعين للتقريب', steps: 'كل الخطوات', bar: 'التحكم بالعرض',
+    foot: 'رسم توضيحي مبسّط مبني على قائمة قطع Holybro ودليل توصيل Pixhawk 6X في PX4. المواضع الدقيقة للثقوب والبراغي في ملف PDF الرسمي.',
+    canvas: 'نموذج ثلاثي الأبعاد متحرك لتجميع طائرة X650', front3d: 'الأمام', dim: '650 مم', screw: 'برغي', src: 'المصادر:' },
+  en: { sub: '3D assembly guide', lang: 'العربية', langAria: 'Switch to Arabic',
+    step: (n, t) => `Step ${n} of ${t}`, parts: 'Parts', screws: 'Screws', legend: 'Wire colours',
+    play: 'Play', pause: 'Pause', prev: 'Previous step', next: 'Next step', speed: 'Speed',
+    labels: 'Labels', xray: 'Show wiring', explode: 'Explode', auto: 'Auto camera', front: 'Front', top: 'Top', side: 'Side',
+    hint: 'Drag to orbit, scroll or pinch to zoom', steps: 'All steps', bar: 'Playback controls',
+    foot: 'Simplified illustration based on Holybro’s parts list and PX4’s Pixhawk 6X wiring guide. Exact hole and screw positions are in the official PDF.',
+    canvas: 'Animated 3D model of the X650 assembly', front3d: 'FRONT', dim: '650 mm', screw: 'Screw', src: 'Sources:' }
+};
+
+const STEPS = [
+  { dur: 6, cam: { t: [-0.12, 0, 1.1], az: 172, el: 52, d: 3.5 },
+    ar: { title: 'محتويات العدة', body: 'هذه كل قطع العدة على طاولة العمل. الأذرع تأتي جاهزة، ومعها وحدة التحكم Pixhawk 6X ووحدة الطاقة PM02D. البطارية ليست ضمن العدة.',
+      parts: ['إطار X650 الكربوني', '4 أذرع جاهزة', 'Pixhawk 6X + PM02D', 'GPS M10', 'راديو SiK V3', '4 مراوح Gemfan 1555'], screws: [],
+      note: 'البطارية المقترحة: 6S بسعة بين 5000 و12000 مللي أمبير ساعة، بموصل XT60.',
+      beats: [[0, 'كل القطع على طاولة العمل'], [0.5, 'ستنتقل كل قطعة إلى مكانها، خطوة بعد خطوة']] },
+    en: { title: 'What’s in the kit', body: 'Every part laid out on the bench. The arms come pre-built, along with the Pixhawk 6X flight controller and its PM02D power module. The battery isn’t included.',
+      parts: ['X650 carbon frame', '4 pre-built arms', 'Pixhawk 6X + PM02D', 'M10 GPS', 'SiK V3 radio', '4 × Gemfan 1555 props'], screws: [],
+      note: 'Recommended battery: 6S, 5000–12000 mAh, with an XT60.',
+      beats: [[0, 'Every part on the bench'], [0.5, 'Each part moves into place, one step at a time']] } },
+  { dur: 7, cam: { t: [-1.14, 0.03, 0.80], az: 128, el: 30, d: 0.95 },
+    ar: { title: 'افحص الأذرع الأربع', body: 'كل ذراع تأتي ومعها محرك T-Motor MN4014 KV330، ومتحكم سرعة Tekko32 F4 45A، وضوء LED. اقرأ الرقم على كل ذراع، وتأكد أن براغي الوصلة وقاعدة المحرك مشدودة.',
+      parts: ['وصلة طي من الألمنيوم', 'أنبوب كربون 20 مم', 'قاعدة المحرك', 'غطاء الضوء'], screws: ['M2.5×10', 'M3×6', 'M2×4 مسطح الرأس', 'صامولة M3'],
+      note: 'لا داعي لفك الأذرع؛ يكفي فحص البراغي.',
+      beats: [[0, 'الأذرع مرقّمة من 1 إلى 4'], [0.3, 'المحرك في الأعلى، ومتحكم السرعة والضوء تحت الذراع'], [0.62, 'تأكد أن البراغي مشدودة']] },
+    en: { title: 'Check the four arms', body: 'Each arm comes with a T-Motor MN4014 KV330, a Tekko32 F4 45A ESC and an LED already fitted. Read each arm’s number and check that the connector and motor-base screws are tight.',
+      parts: ['Folding aluminium connector', '20 mm carbon tube', 'Motor base', 'Light diffuser'], screws: ['M2.5×10', 'M3×6', 'M2×4 countersunk', 'M3 locknut'],
+      note: 'No need to take the arms apart — just check the screws.',
+      beats: [[0, 'Arms are numbered 1 to 4'], [0.3, 'Motor on top, ESC and LED underneath'], [0.62, 'Check every screw is tight']] } },
+  { dur: 8, cam: { t: [0, 0.2, 0.03], az: 150, el: 14, d: 0.95 },
+    ar: { title: 'القضبان والحوامل', body: 'اضغط حلقة مطاطية داخل كل حامل من الحوامل الثمانية، دون أداة حادة. أدخل القضيبين في الحوامل، ثم ثبّت لوح المنصة على أربعة حوامل.',
+      parts: ['قضيبان 10 × 320 مم', '8 حوامل', '8 حلقات مطاطية', 'لوح المنصة'], screws: ['M2.5×6 مسطح الرأس ×8'],
+      beats: [[0, 'الحلقات المطاطية داخل الحوامل'], [0.3, 'أدخل القضيبين في الحوامل'], [0.62, 'ثبّت لوح المنصة ببراغي M2.5×6']] },
+    en: { title: 'Slide bars and hangers', body: 'Press a rubber ring into each of the eight hangers — no sharp tools. Slide both bars through the hangers, then fix the platform board to four of them.',
+      parts: ['2 × rods 10 × 320 mm', '8 hangers', '8 rubber rings', 'Platform board'], screws: ['M2.5×6 countersunk ×8'],
+      beats: [[0, 'Rubber rings into the hangers'], [0.3, 'Slide the bars through'], [0.62, 'Fix the platform board with M2.5×6']] } },
+  { dur: 10, cam: { t: [0, 0.14, 0], az: 142, el: 20, d: 1.3 },
+    ar: { title: 'اللوح السفلي وأرجل الهبوط', body: 'ثبّت اللوح السفلي على الحوامل الأربعة الباقية. كل رجل تتكون من عمود عمودي وقضيب عرضي في وصلة T بلاستيكية. اربط الأرجل باللوح، ثم ركّب لوح البطارية ووسادته.',
+      parts: ['اللوح السفلي', '4 أعمدة 16 مم', '4 قضبان عرضية 10 مم', 'لوح البطارية', 'وسادة البطارية'], screws: ['M2.5×6', 'M3×8', 'M3×8 مسطح الرأس', 'صامولة M3'],
+      beats: [[0, 'اللوح السفلي فوق الحوامل'], [0.38, 'أرجل الهبوط الأربع ببراغي M3×8'], [0.7, 'لوح البطارية ووسادته']] },
+    en: { title: 'Bottom plate and landing gear', body: 'Fix the bottom plate onto the other four hangers. Each leg is a vertical pole and a cross bar joined by a plastic tee. Bolt the legs to the plate, then add the battery board and its pad.',
+      parts: ['Bottom plate', '4 × 16 mm poles', '4 × 10 mm cross bars', 'Battery mounting board', 'Battery pad'], screws: ['M2.5×6', 'M3×8', 'M3×8 countersunk', 'M3 locknut'],
+      beats: [[0, 'Bottom plate onto the hangers'], [0.38, 'The four landing legs, M3×8 screws'], [0.7, 'Battery board and pad']] } },
+  { dur: 9, cam: { t: [0, 0.24, 0.03], az: 160, el: 52, d: 0.62 },
+    ar: { title: 'الطاقة: لوحة التوزيع وPM02D وحامل XT60', body: 'ثبّت لوحة توزيع الطاقة فوق فواصل النايلون ببراغي M3×14 وصواميل. ركّب حامل XT60 في الخلف، وانتبه لاتجاهه. وحدة PM02D تقع بين البطارية ولوحة التوزيع، وتقيس الجهد والتيار.',
+      parts: ['لوحة توزيع الطاقة PDB', 'وحدة الطاقة PM02D', 'حامل XT60', '4 فواصل نايلون'], screws: ['M3×14 ×4', 'صامولة M3 ×4'],
+      note: 'انتبه لاتجاه حامل XT60: طرفا الموجب والسالب مختلفان في الشكل.',
+      beats: [[0, 'براغي M3×14 وفواصل النايلون'], [0.28, 'لوحة التوزيع، ثم الصواميل'], [0.6, 'حامل XT60 في الخلف، وانتبه لاتجاهه'], [0.72, 'وحدة PM02D بين البطارية ولوحة التوزيع']] },
+    en: { title: 'Power: PDB, PM02D and XT60 holder', body: 'Mount the power distribution board on nylon standoffs with M3×14 screws and nuts. Fit the XT60 holder at the back and mind its orientation. The PM02D sits between the battery and the PDB and measures voltage and current.',
+      parts: ['Power distribution board (PDB)', 'PM02D power module', 'XT60 holder', '4 nylon standoffs'], screws: ['M3×14 ×4', 'M3 locknut ×4'],
+      note: 'Mind the XT60 holder’s orientation: the + and − sides are shaped differently.',
+      beats: [[0, 'M3×14 screws and nylon standoffs'], [0.28, 'PDB on, then the nuts'], [0.6, 'XT60 holder at the back — mind the orientation'], [0.72, 'PM02D between the battery and the PDB']] } },
+  { dur: 9, cam: { t: [0, 0.24, 0], az: 140, el: 38, d: 1.45 },
+    ar: { title: 'تركيب الأذرع', body: 'ضع كل ذراع في زاويتها حسب رقمها: 1 أمام اليمين، و2 خلف اليسار، و3 أمام اليسار، و4 خلف اليمين. لا تشدّ أي برغي قبل أن تضع الأذرع الأربع. صِل موصل XT30 لكل ذراع بلوحة التوزيع.',
+      parts: ['4 أذرع', 'موصلات XT30'], screws: ['M3×8 ×16'],
+      note: 'اترك البراغي غير مشدودة تماماً حتى يُركَّب اللوح العلوي.',
+      beats: [[0, 'كل ذراع إلى زاويتها حسب رقمها'], [0.5, 'صِل موصلات XT30 بلوحة التوزيع'], [0.66, 'براغي من الأسفل، دون شدّ كامل']] },
+    en: { title: 'Install the arms', body: 'Seat each arm in its corner by number: 1 front-right, 2 rear-left, 3 front-left, 4 rear-right. Don’t tighten anything until all four are in. Plug each arm’s XT30 into the PDB.',
+      parts: ['4 arms', 'XT30 connectors'], screws: ['M3×8 ×16'],
+      note: 'Leave the screws loose until the top plate is on.',
+      beats: [[0, 'Each arm to its numbered corner'], [0.5, 'Plug the XT30s into the PDB'], [0.66, 'Bottom screws in, not fully tight']] } },
+  { dur: 11, cam: { t: [0, 0.28, 0], az: 150, el: 30, d: 0.95 },
+    ar: { title: 'اللوح العلوي وPixhawk 6X', body: 'ضع اللوح العلوي فوق الأذرع، وشدّ البراغي بالتبادل على شكل X. ألصق Pixhawk 6X في المنتصف بشريط لاصق مزدوج، والسهم نحو الأمام. ركّب أربعة فواصل ألمنيوم M3×50، ثم لوح التثبيت العلوي.',
+      parts: ['اللوح العلوي', 'Pixhawk 6X', 'شريط لاصق مزدوج', '4 فواصل M3×50', 'لوح التثبيت العلوي'], screws: ['M3×8', 'M2.5×12'],
+      note: 'ضع وحدة التحكم أقرب ما يمكن إلى مركز الثقل. إذا لم يكن السهم نحو الأمام، فاضبط اتجاهها في البرنامج.',
+      beats: [[0, 'اللوح العلوي فوق الأذرع'], [0.2, 'شدّ البراغي بالتبادل على شكل X'], [0.5, 'Pixhawk 6X في المنتصف، والسهم نحو الأمام'], [0.72, 'الفواصل، ثم لوح التثبيت العلوي']] },
+    en: { title: 'Top plate and Pixhawk 6X', body: 'Lay the top plate over the arms and tighten the screws in an X pattern. Stick the Pixhawk 6X in the centre with double-sided tape, arrow forward. Add the four M3×50 aluminium standoffs, then the upper mounting board.',
+      parts: ['Top plate', 'Pixhawk 6X', 'Double-sided tape', '4 × M3×50 standoffs', 'Upper mounting board'], screws: ['M3×8', 'M2.5×12'],
+      note: 'Keep the controller as close to the centre of gravity as you can. If the arrow can’t face forward, set the orientation in software.',
+      beats: [[0, 'Top plate over the arms'], [0.2, 'Tighten in an X pattern'], [0.5, 'Pixhawk 6X in the centre, arrow forward'], [0.72, 'Standoffs, then the upper board']] } },
+  { dur: 7, cam: { t: [0, 0.32, 0], az: 125, el: 22, d: 0.85 },
+    ar: { title: 'GPS والتيليمتري', body: 'ضع GPS M10 في أعلى نقطة وبعيداً عن الإلكترونيات الأخرى، والسهم نحو الأمام. ثبّت راديو التيليمتري وهوائيه بعيداً عن المراوح.',
+      parts: ['GPS M10 مع الحامل', 'راديو SiK V3 مع الهوائي'], screws: [],
+      note: 'زر الأمان في GPS مفعّل افتراضياً، ولن تسمح PX4 بتسليح الطائرة حتى تضغطه ثانية واحدة.',
+      beats: [[0, 'GPS في أعلى نقطة، والسهم نحو الأمام'], [0.45, 'راديو التيليمتري وهوائيه']] },
+    en: { title: 'GPS and telemetry', body: 'Mount the M10 GPS at the highest point, away from other electronics, arrow forward. Fix the telemetry radio with its antenna clear of the props.',
+      parts: ['M10 GPS with mast', 'SiK V3 radio with antenna'], screws: [],
+      note: 'The GPS safety switch is on by default — PX4 won’t arm until you hold it for one second.',
+      beats: [[0, 'GPS up high, arrow forward'], [0.45, 'Telemetry radio and antenna']] } },
+  { dur: 12, cam: { t: [0, 0.27, 0.03], az: 32, el: 38, d: 0.72 },
+    ar: { title: 'توصيل Pixhawk 6X', body: 'أسماء المنافذ كما في دليل PX4 لوحدة Pixhawk 6X. وحدة PM02D لا تغذي صف الطاقة في منافذ PWM، ومتحكمات السرعة تحتاج فقط سلك الإشارة والأرضي.',
+      parts: [], screws: [],
+      legend: [[C_OR, 'PM02D إلى منفذ POWER1 (كابل 6 أسلاك)'], [C_CY, 'إشارات ESC 1–4 إلى I/O PWM OUT (MAIN 1–4)'], [C_VI, 'بيانات LED 1–4 إلى FMU PWM OUT (AUX 1–4)'], [C_GR, 'GPS M10 إلى منفذ GPS1'], [C_BL, 'راديو التيليمتري إلى TELEM1'], [C_RD, 'الطاقة: البطارية، ثم PM02D، ثم PDB، ثم الأذرع']],
+      note: 'أضواء NeoPixel لا تعمل على منافذ MAIN. إصدار PX4 الرسمي لا يدعمها، فتحتاج برنامج Holybro المعدّل (تجريبي) أو ArduPilot.',
+      beats: [[0, 'وحدة PM02D إلى منفذ POWER1'], [0.22, 'إشارات متحكمات السرعة إلى I/O PWM OUT'], [0.45, 'بيانات الأضواء إلى FMU PWM OUT'], [0.62, 'GPS إلى منفذ GPS1'], [0.72, 'التيليمتري إلى TELEM1'], [0.82, 'مسار الطاقة من البطارية إلى المحركات']] },
+    en: { title: 'Wiring the Pixhawk 6X', body: 'Port names as in PX4’s Pixhawk 6X guide. The PM02D doesn’t power the PWM rail, and the ESCs only need signal and ground.',
+      parts: [], screws: [],
+      legend: [[C_OR, 'PM02D → POWER1 (6-wire cable)'], [C_CY, 'ESC 1–4 → I/O PWM OUT (MAIN 1–4)'], [C_VI, 'LED 1–4 → FMU PWM OUT (AUX 1–4)'], [C_GR, 'M10 GPS → GPS1'], [C_BL, 'Telemetry radio → TELEM1'], [C_RD, 'Power: battery → PM02D → PDB → arms']],
+      note: 'NeoPixel LEDs don’t work on MAIN outputs. Stock PX4 doesn’t support them: use Holybro’s experimental custom firmware or ArduPilot.',
+      beats: [[0, 'PM02D to POWER1'], [0.22, 'ESC signals to I/O PWM OUT'], [0.45, 'LED data to FMU PWM OUT'], [0.62, 'GPS to GPS1'], [0.72, 'Telemetry to TELEM1'], [0.82, 'Power path from battery to motors']] } },
+  { dur: 6, cam: { t: [0, 0.19, 0.03], az: 105, el: 8, d: 1.05 },
+    ar: { title: 'إضافات اختيارية', body: 'لوح المنصة فيه ثقوب لحاسوب مرافق مثل Raspberry Pi 4 أو Jetson Nano. حامل الكاميرا العميقة يُباع منفصلاً، ويناسب كاميرات Intel RealSense وStructure Core.',
+      parts: ['حاسوب مرافق (غير مشمول)', 'حامل كاميرا عميقة (يُباع منفصلاً)'], screws: [],
+      beats: [[0, 'حاسوب مرافق على لوح المنصة'], [0.45, 'حامل الكاميرا العميقة في الأمام']] },
+    en: { title: 'Optional payloads', body: 'The platform board has holes for a companion computer such as a Raspberry Pi 4 or Jetson Nano. The depth camera mount is sold separately and fits Intel RealSense and Structure Core cameras.',
+      parts: ['Companion computer (not included)', 'Depth camera mount (sold separately)'], screws: [],
+      beats: [[0, 'Companion computer on the platform board'], [0.45, 'Depth camera mount at the front']] } },
+  { dur: 7, cam: { t: [0, 0.17, 0], az: 135, el: 10, d: 0.9 },
+    ar: { title: 'البطارية', body: 'ضع بطارية 6S بسعة بين 5000 و12000 مللي أمبير ساعة على الوسادة، واربطها بالحزامين. صِل موصل XT60 فقط عندما تكون جاهزاً للفحص.',
+      parts: ['بطارية 6S LiPo (غير مشمولة)', 'حزامان'], screws: [],
+      note: 'مع بطارية 10000 مللي أمبير ساعة تبقى حمولة إضافية نحو 3.1 كغ.',
+      beats: [[0, 'البطارية تحت لوح البطارية'], [0.45, 'شدّ الحزامين'], [0.72, 'لا تصل XT60 الآن']] },
+    en: { title: 'Battery', body: 'Lay a 6S pack of 5000–12000 mAh on the pad and cinch both straps. Only plug in the XT60 when you’re ready to test.',
+      parts: ['6S LiPo battery (not included)', '2 straps'], screws: [],
+      note: 'With a 10000 mAh pack, the extra payload is about 3.1 kg.',
+      beats: [[0, 'Battery under the battery board'], [0.45, 'Cinch both straps'], [0.72, 'Leave the XT60 unplugged for now']] } },
+  { dur: 8, cam: { t: [0, 0.29, 0], az: 155, el: 55, d: 1.65 },
+    ar: { title: 'المراوح في النهاية', body: 'ركّب المراوح فقط بعد المعايرة وفحص اتجاه دوران المحركات. في ترتيب Quad X في PX4، يدور المحركان 1 و2 عكس عقارب الساعة، ويدور المحركان 3 و4 مع عقارب الساعة.',
+      parts: ['4 مراوح Gemfan 1555 (اثنتان CW واثنتان CCW)'], screws: [],
+      note: 'افحص المحركات دائماً والمراوح مفكوكة.',
+      beats: [[0, 'المراوح على المحركات'], [0.55, '1 و2 عكس عقارب الساعة، و3 و4 معها']] },
+    en: { title: 'Props go on last', body: 'Fit the props only after calibration and a motor-direction check. In PX4’s Quad X layout, motors 1 and 2 spin counter-clockwise and motors 3 and 4 clockwise.',
+      parts: ['4 × Gemfan 1555 (2 CW, 2 CCW)'], screws: [],
+      note: 'Always test the motors with the props off.',
+      beats: [[0, 'Props onto the motors'], [0.55, '1 and 2 counter-clockwise, 3 and 4 clockwise']] } },
+  { dur: 10, cam: { t: [0, 0.3, 0], az: 140, el: 16, d: 2.0 },
+    ar: { title: 'جاهزة للطيران', body: 'وزن الطائرة دون بطارية نحو 2000 غرام، والتحويم نحو 30 دقيقة مع بطارية 10000 مللي أمبير ساعة ودون حمولة. أقصى وزن للإقلاع 6300 غرام عند 70% من الدفع.',
+      parts: ['الوزن: 2000 غ', 'التحويم: نحو 30 دقيقة', 'أقصى إقلاع: 6300 غ'], screws: [],
+      note: 'أول طيران: في مكان مفتوح، بعد فحص كل البراغي ومعايرة الحساسات.',
+      beats: [[0, 'صِل البطارية، فتعمل الأضواء'], [0.12, 'المحركات تدور'], [0.34, 'الطائرة تقلع وتحوم']] },
+    en: { title: 'Ready to fly', body: 'About 2000 g without a battery, and roughly 30 minutes of hover on a 10000 mAh pack with no payload. Maximum takeoff weight is 6300 g at 70% throttle.',
+      parts: ['Weight 2000 g', 'Hover ≈ 30 min', 'Max takeoff 6300 g'], screws: [],
+      note: 'First flight: open space, every screw checked, sensors calibrated.',
+      beats: [[0, 'Battery in, LEDs on'], [0.12, 'Motors spin up'], [0.34, 'Lift-off and hover']] } }
+];
+let acc = 0; for (const s of STEPS) { s.start = acc; acc += s.dur; }
+const TOTAL = acc;
+const at = (i, a) => STEPS[i].start + a * STEPS[i].dur;
+const stepAt = t => { let i = STEPS.length - 1; while (i > 0 && t < STEPS[i].start) i--; return i; };
+
+const INFO = {
+  arm: [['ذراع', 'محرك MN4014 KV330 · متحكم Tekko32 F4 45A · LED WS2812'], ['Arm', 'MN4014 KV330 motor · Tekko32 F4 45A ESC · WS2812 LED']],
+  bottom: [['اللوح السفلي', 'كربون 160 × 160 مم، سماكة 2 مم'], ['Bottom plate', 'Carbon fibre, 160 × 160 mm, 2 mm']],
+  top: [['اللوح العلوي', 'كربون 160 × 160 مم، سماكة 2 مم'], ['Top plate', 'Carbon fibre, 160 × 160 mm, 2 mm']],
+  upper: [['لوح التثبيت العلوي', 'كربون 120 × 128 مم'], ['Upper mounting board', 'Carbon fibre, 120 × 128 mm']],
+  bboard: [['لوح البطارية', 'كربون 120 × 128 مم'], ['Battery mounting board', 'Carbon fibre, 120 × 128 mm']],
+  plat: [['لوح المنصة', 'ثقوب لـ GPS وRaspberry Pi 4 وJetson Nano'], ['Platform board', 'Holes for GPS, Raspberry Pi 4 and Jetson Nano']],
+  rail: [['قضيب انزلاق', 'أنبوب كربون 10 × 320 مم'], ['Slide bar', '10 × 320 mm carbon rod']],
+  hanger: [['حامل مع حلقة مطاطية', 'يخفف الاهتزاز'], ['Hanger with rubber ring', 'Damps vibration']],
+  leg: [['رجل هبوط', 'عمود 16 مم وقضيب عرضي 10 مم ووصلة T'], ['Landing leg', '16 mm pole, 10 mm cross bar, plastic tee']],
+  pad: [['وسادة البطارية', 'تمنع انزلاق البطارية'], ['Battery pad', 'Stops the pack sliding']],
+  pdb: [['لوحة توزيع الطاقة', 'مدخل XT60 · أربعة مخارج XT30'], ['Power distribution board', 'XT60 in · four XT30 out']],
+  pm: [['وحدة الطاقة PM02D', '2–6S · تقيس الجهد والتيار · إلى POWER1'], ['PM02D power module', '2–6S · voltage and current sensing · to POWER1']],
+  xh: [['حامل XT60', 'مدخل البطارية في الخلف'], ['XT60 holder', 'Battery input at the rear']],
+  fc: [['Pixhawk 6X', 'السهم نحو الأمام، قرب مركز الثقل'], ['Pixhawk 6X', 'Arrow forward, near the centre of gravity']],
+  tape: [['شريط لاصق مزدوج', 'لتثبيت وحدة التحكم'], ['Double-sided tape', 'Holds the flight controller']],
+  so: [['فاصل ألمنيوم M3×50', 'يرفع لوح التثبيت العلوي'], ['M3×50 aluminium standoff', 'Raises the upper board']],
+  gps: [['GPS M10', 'بوصلة وزر أمان وLED · إلى GPS1'], ['M10 GPS', 'Compass, safety switch, LED · to GPS1']],
+  telem: [['راديو SiK V3', '433 أو 915 ميغاهرتز · إلى TELEM1'], ['SiK telemetry radio V3', '433 or 915 MHz · to TELEM1']],
+  bat: [['بطارية 6S LiPo', '5000–12000 مللي أمبير ساعة · XT60 · غير مشمولة'], ['6S LiPo battery', '5000–12000 mAh · XT60 · not included']],
+  strap: [['حزام البطارية', ''], ['Battery strap', '']],
+  prop: [['مروحة Gemfan 1555', 'قطر 15.5 بوصة · كربون'], ['Gemfan 1555 prop', '15.5 in · carbon fibre']],
+  cc: [['حاسوب مرافق', 'اختياري · غير مشمول'], ['Companion computer', 'Optional · not included']],
+  dcm: [['حامل الكاميرا العميقة', 'اختياري · يُباع منفصلاً'], ['Depth camera mount', 'Optional · sold separately']],
+  ns: [['فاصل نايلون', 'تحت لوحة التوزيع'], ['Nylon standoff', 'Under the PDB']],
+  nut: [['صامولة M3 ذاتية القفل', ''], ['M3 locknut', '']],
+  screw: [['برغي', ''], ['Screw', '']]
+};
+
+/* ---------- state ---------- */
+let T = 0, playing = !reduced, speed = 1, clock = 0, last = performance.now();
+let eCur = 0, eTarget = 0, xCur = 0, manualX = false, labelsOn = true, autoCam = true, curStep = -1, tween = null;
+let stageW = 1, stageH = 1, xrayOn = false;
+
+/* ---------- renderer ---------- */
+const stage = $('#stage'), canvas = $('#c');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  const er = $('#err'); er.hidden = false; er.textContent = lang === 'ar' ? 'هذا المتصفح لا يدعم WebGL، لذلك لا يمكن عرض النموذج ثلاثي الأبعاد.' : 'This browser can’t run WebGL, so the 3D model can’t be shown.';
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.98;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1.6, 0.02, 40);
+camera.position.set(0.2, 1.6, -1.5);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.09;
+controls.minDistance = 0.3; controls.maxDistance = 5.5; controls.maxPolarAngle = Math.PI * 0.497;
+controls.target.set(0, 0.25, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+scene.fog = new THREE.Fog(0xe9eef9, 6, 16);
+
+/* ---------- textures ---------- */
+const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const texFrom = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = maxAniso; return t; };
+function drawCarbon(g, w) {
+  const n = 8, s = w / n;
+  g.fillStyle = '#0e0f12'; g.fillRect(0, 0, w, w);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const warp = ((x + y) % 4) < 2, x0 = x * s, y0 = y * s;
+    const gr = warp ? g.createLinearGradient(x0, 0, x0 + s, 0) : g.createLinearGradient(0, y0, 0, y0 + s);
+    gr.addColorStop(0, '#0b0c0e'); gr.addColorStop(0.5, warp ? '#3a3d44' : '#2b2e34'); gr.addColorStop(1, '#0b0c0e');
+    g.fillStyle = gr; g.fillRect(x0 + 0.5, y0 + 0.5, s - 1, s - 1);
+    g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 1;
+    for (let k = 1; k < 5; k++) {
+      g.beginPath();
+      if (warp) { g.moveTo(x0 + k * s / 5, y0 + 1); g.lineTo(x0 + k * s / 5, y0 + s - 1); }
+      else { g.moveTo(x0 + 1, y0 + k * s / 5); g.lineTo(x0 + s - 1, y0 + k * s / 5); }
+      g.stroke();
+    }
+  }
+}
+const carbonCanvas = makeCanvas(256, 256); drawCarbon(carbonCanvas.getContext('2d'), 256);
+const carbonTex = (rx, ry) => { const t = texFrom(carbonCanvas); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+function radialTex(stops, size) {
+  const c = makeCanvas(size, size), g = c.getContext('2d');
+  const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  for (const [o, col] of stops) gr.addColorStop(o, col);
+  g.fillStyle = gr; g.fillRect(0, 0, size, size); return texFrom(c);
+}
+const glowTex = radialTex([[0, 'rgba(255,255,255,1)'], [0.22, 'rgba(255,255,255,0.6)'], [1, 'rgba(255,255,255,0)']], 64);
+const blurTex = radialTex([[0, 'rgba(20,22,28,0)'], [0.07, 'rgba(20,22,28,0)'], [0.11, 'rgba(20,22,28,0.4)'], [0.6, 'rgba(20,22,28,0.26)'], [0.93, 'rgba(20,22,28,0.17)'], [0.965, 'rgba(235,240,255,0.25)'], [1, 'rgba(255,255,255,0)']], 256);
+const flowCanvas = makeCanvas(64, 4);
+{ const g = flowCanvas.getContext('2d'); const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, '#000'); gr.addColorStop(0.12, '#fff'); gr.addColorStop(0.42, '#fff'); gr.addColorStop(0.6, '#000'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 64, 4); }
+
+/* text-bearing textures are redrawn once web fonts arrive */
+const textTex = [];
+function textTexture(w, h, draw) { const c = makeCanvas(w, h); const t = texFrom(c); const item = { c, t, draw }; textTex.push(item); draw(c.getContext('2d'), w, h); return t; }
+const fcTex = textTexture(256, 313, (g, w, h) => {
+  g.fillStyle = '#3b3f47'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#ffffff'; g.beginPath();
+  g.moveTo(w / 2, h * 0.08); g.lineTo(w * 0.71, h * 0.33); g.lineTo(w * 0.58, h * 0.33); g.lineTo(w * 0.58, h * 0.52);
+  g.lineTo(w * 0.42, h * 0.52); g.lineTo(w * 0.42, h * 0.33); g.lineTo(w * 0.29, h * 0.33); g.closePath(); g.fill();
+  g.font = `600 ${Math.round(w * 0.15)}px "Space Grotesk", Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('Pixhawk', w / 2, h * 0.70); g.fillText('6X', w / 2, h * 0.86);
+});
+const gpsTex = textTexture(256, 256, (g, w) => {
+  g.fillStyle = '#1d1f25'; g.fillRect(0, 0, w, w);
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, w / 2, w * 0.42, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#ffffff'; g.beginPath();
+  g.moveTo(w / 2, w * 0.16); g.lineTo(w * 0.63, w * 0.36); g.lineTo(w * 0.55, w * 0.36); g.lineTo(w * 0.55, w * 0.5);
+  g.lineTo(w * 0.45, w * 0.5); g.lineTo(w * 0.45, w * 0.36); g.lineTo(w * 0.37, w * 0.36); g.closePath(); g.fill();
+  g.font = `600 ${Math.round(w * 0.13)}px "Space Grotesk", Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('M10', w / 2, w * 0.68);
+});
+const batTex = textTexture(512, 186, (g, w, h) => {
+  g.fillStyle = '#1e2433'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1240e0'; g.fillRect(0, 0, w * 0.28, h);
+  g.fillStyle = '#ffffff'; g.textBaseline = 'middle';
+  g.font = `600 ${Math.round(h * 0.34)}px "Space Grotesk", Inter, sans-serif`; g.textAlign = 'center'; g.fillText('6S', w * 0.14, h * 0.5);
+  g.textAlign = 'left'; g.font = `600 ${Math.round(h * 0.2)}px "Space Grotesk", Inter, sans-serif`; g.fillText('10000 mAh  22.2 V', w * 0.33, h * 0.38);
+  g.font = `500 ${Math.round(h * 0.13)}px "Space Grotesk", Inter, sans-serif`; g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillText('LiPo · XT60', w * 0.33, h * 0.66);
+});
+const stickerTex = [1, 2, 3, 4].map(n => textTexture(64, 96, (g, w, h) => {
+  g.fillStyle = '#f2f3f6'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#10131a'; g.font = `600 ${Math.round(h * 0.62)}px "Space Grotesk", Inter, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), w / 2, h * 0.54);
+}));
+
+/* ---------- materials ---------- */
+const STRUCT = [];
+const std = (o, struct) => { const m = new THREE.MeshStandardMaterial(o); if (struct) STRUCT.push(m); return m; };
+const carbon = (rx, ry) => { const m = new THREE.MeshPhysicalMaterial({ map: carbonTex(rx, ry), roughness: 0.6, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.45 }); STRUCT.push(m); return m; };
+const M = {
+  plate: carbon(40, 40), tube: carbon(3, 9), rail: carbon(1, 13), leg: carbon(2, 8), foot: carbon(1, 5),
+  alu: std({ color: 0x2c3038, metalness: 0.85, roughness: 0.32 }, true),
+  silver: std({ color: 0xc9cdd4, metalness: 1, roughness: 0.26 }, true),
+  plastic: std({ color: 0x1d1f23, roughness: 0.62, metalness: 0.05 }, true),
+  rubber: std({ color: 0x34373e, roughness: 0.92 }, true),
+  bell: std({ color: 0x18191c, metalness: 0.75, roughness: 0.36 }, true),
+  screw: std({ color: 0x2b2d32, metalness: 0.9, roughness: 0.3 }, true),
+  recess: std({ color: 0x08090a, roughness: 0.8 }, true),
+  armScrew: std({ color: 0x2b2d32, metalness: 0.9, roughness: 0.3, emissive: 0x000000 }, true),
+  nylon: std({ color: 0xe8e5da, roughness: 0.55 }, true),
+  strap: std({ color: 0x121317, roughness: 0.85 }, true),
+  tab: std({ color: 0xc8372b, roughness: 0.6 }),
+  pcb: std({ color: 0x17191e, roughness: 0.72, metalness: 0 }),
+  chip: std({ color: 0x0c0d0f, roughness: 0.35, metalness: 0.3 }),
+  gold: std({ color: 0xd8aa4c, metalness: 1, roughness: 0.3 }),
+  xt: std({ color: 0xf2c200, roughness: 0.45 }),
+  xtFlash: std({ color: 0xf2c200, roughness: 0.45, emissive: 0x000000 }),
+  red: std({ color: 0xb8231b, roughness: 0.5 }),
+  black: std({ color: 0x141518, roughness: 0.5 }),
+  esc: std({ color: 0x202226, roughness: 0.55 }),
+  fcBase: std({ color: 0x2a2d33, metalness: 0.35, roughness: 0.42 }),
+  fcMod: std({ color: 0x3b3f47, metalness: 0.6, roughness: 0.35 }),
+  fcTop: std({ map: fcTex, metalness: 0.4, roughness: 0.4 }),
+  fcLed: std({ color: 0x111111, emissive: 0x30d158, emissiveIntensity: 1.2 }),
+  conn: std({ color: 0xefeee8, roughness: 0.5 }),
+  foam: std({ color: 0x8c919b, roughness: 0.95 }),
+  gps: std({ color: 0x16171a, roughness: 0.5 }),
+  gpsTop: std({ map: gpsTex, roughness: 0.45 }),
+  gpsLed: std({ color: 0x1a1d24, emissive: 0x2255ff, emissiveIntensity: 0 }),
+  safety: std({ color: 0x8f1b1b, emissive: 0xff3b30, emissiveIntensity: 0.25 }),
+  radio: std({ color: 0x32363d, metalness: 0.65, roughness: 0.38 }),
+  antenna: std({ color: 0x111214, roughness: 0.6 }),
+  green: std({ color: 0x1d6b3b, roughness: 0.5 }),
+  cam: std({ color: 0x9aa1ab, metalness: 0.7, roughness: 0.35 }),
+  lens: std({ color: 0x05060a, metalness: 0.2, roughness: 0.08 }),
+  batSide: std({ map: batTex, roughness: 0.55 }),
+  batTop: std({ color: 0x1b2131, roughness: 0.6 }),
+  batEnd: std({ color: 0x141926, roughness: 0.6 }),
+  prop: new THREE.MeshPhysicalMaterial({ color: 0x141518, roughness: 0.5, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide, transparent: true, opacity: 1 })
+};
+const stickerMat = stickerTex.map(t => std({ map: t, roughness: 0.5 }));
+for (const [k, m] of Object.entries(M)) m.envMapIntensity = ['silver', 'gold', 'cam'].includes(k) ? 0.9 : k === 'prop' ? 0.15 : ['plate', 'tube', 'rail', 'leg', 'foot'].includes(k) ? 0.28 : 0.45;
+const ghost = m => { const c = m.clone(); c.transparent = true; c.opacity = 0.6; return c; };
+
+/* ---------- geometry helpers ---------- */
+function drawRR(p, cx, cy, w, d, r) {
+  const x = cx - w / 2, y = cy - d / 2; r = Math.max(0.0002, Math.min(r, w / 2 - 1e-5, d / 2 - 1e-5));
+  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
+  p.lineTo(x + w, y + d - r); p.absarc(x + w - r, y + d - r, r, 0, Math.PI / 2, false);
+  p.lineTo(x + r, y + d); p.absarc(x + r, y + d - r, r, Math.PI / 2, Math.PI, false);
+  p.lineTo(x, y + r); p.absarc(x + r, y + r, r, Math.PI, 1.5 * Math.PI, false);
+  return p;
+}
+const GEO = {};
+function rbox(w, h, d, r, bev) {
+  const key = ['rb', w, h, d, r, bev].join('_');
+  if (GEO[key]) return GEO[key];
+  bev = bev !== undefined ? bev : Math.min(0.0008, h * 0.2, w * 0.2, d * 0.2);
+  const s = drawRR(new THREE.Shape(), 0, 0, w - 2 * bev, d - 2 * bev, r - bev);
+  const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(1e-5, h - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 5 });
+  g.rotateX(-Math.PI / 2); g.translate(0, -(h - 2 * bev) / 2, 0);
+  return (GEO[key] = g);
+}
+function plate(w, d, r, holes) {
+  const s = drawRR(new THREE.Shape(), 0, 0, w, d, r);
+  for (const h of holes) {
+    const p = new THREE.Path();
+    if (h.length === 3) p.absarc(h[0], -h[1], h[2], 0, Math.PI * 2, true);
+    else drawRR(p, h[0], -h[1], h[2], h[3], h[4]);
+    s.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: PT, bevelEnabled: false, curveSegments: 14 });
+  g.rotateX(-Math.PI / 2); return g;
+}
+function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; }
+function G(...kids) { const g = new THREE.Group(); g.add(...kids); return g; }
+function cylGeo(rt, rb, h, seg, y = 0) { const g = new THREE.CylinderGeometry(rt, rb, h, seg); g.translate(0, y, 0); return g; }
+function cylX(r, len, mat, seg = 20) { const k = 'cx' + r + '_' + len + '_' + seg; const g = GEO[k] || (GEO[k] = new THREE.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI / 2)); return mesh(g, mat); }
+function cylZ(r, len, mat, seg = 20) { const k = 'cz' + r + '_' + len + '_' + seg; const g = GEO[k] || (GEO[k] = new THREE.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2)); return mesh(g, mat); }
+function tubeBetween(a, b, r, mat, seg = 12) {
+  const dir = b.clone().sub(a), len = dir.length();
+  const m = mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(Y_AXIS, dir.normalize());
+  return m;
+}
+function curveTube(pts, r, mat) { return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 40, r, 8, false), mat); }
+
+/* ---------- fasteners ---------- */
+function screwObj(kind, d, len) {
+  const key = 'sc' + kind + d + '_' + len;
+  if (!GEO[key]) {
+    const rs = d * 0.00046, rh = d * 0.00085, hh = d * 0.001, L = len * 0.001;
+    if (kind === 'cap') GEO[key] = [cylGeo(rh, rh, hh, 18, hh / 2), cylGeo(rh * 0.42, rh * 0.42, 0.0003, 6, hh + 0.00012), cylGeo(rs, rs, L, 10, -L / 2)];
+    else if (kind === 'sunk') GEO[key] = [cylGeo(rh * 1.05, rs, hh * 0.6, 18, -hh * 0.3), cylGeo(rh * 0.42, rh * 0.42, 0.0003, 6, 0.00012), cylGeo(rs, rs, L - hh * 0.6, 10, -hh * 0.6 - (L - hh * 0.6) / 2)];
+    else GEO[key] = [cylGeo(rh * 0.95, rh, hh * 0.7, 18, hh * 0.35), cylGeo(rh * 0.5, rh * 0.5, 0.0003, 4, hh * 0.7 + 0.00012), cylGeo(rs, rs, L, 10, -L / 2)];
+  }
+  const [gh, gr, gs] = GEO[key];
+  return G(mesh(gh, M.screw), new THREE.Mesh(gr, M.recess), mesh(gs, M.screw));
+}
+function nutObj() {
+  GEO.nut = GEO.nut || cylGeo(0.0031, 0.0031, 0.0024, 6, 0.0012);
+  GEO.nutR = GEO.nutR || cylGeo(0.0024, 0.0024, 0.0012, 16, 0.003);
+  return G(mesh(GEO.nut, M.screw), mesh(GEO.nutR, M.nylon));
+}
+
+/* ---------- scene: lights, floor, bench mat ---------- */
+const TH = {
+  light: { stage: 0xe9eef9, sky: 0xffffff, ground: 0xa3acc2, hemi: 0.45, shadow: 0.2, mat: '#26324f', grid: 'rgba(174,192,255,', decal: 'rgba(25,50,150,' },
+  dark: { stage: 0x0c1224, sky: 0xc5d0ff, ground: 0x1a2038, hemi: 0.34, shadow: 0.5, mat: '#18223f', grid: 'rgba(120,145,235,', decal: 'rgba(130,155,255,' }
+};
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => { const t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; };
+const theme = () => isDark() ? TH.dark : TH.light;
+const hemi = new THREE.HemisphereLight(0xffffff, 0xa3acc2, 0.55); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 1.25);
+key.position.set(1.2, 3.1, -0.6); key.target.position.set(-0.1, 0, 0.5);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -1.9, right: 1.9, top: 1.9, bottom: -1.9, near: 0.5, far: 8 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.0015;
+scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xdfe6ff, 0.4); fill.position.set(-1.5, 1.2, -1.8); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(-0.8, 1.6, 2.2); scene.add(rim);
+const shadowMat = new THREE.ShadowMaterial({ opacity: 0.2 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), shadowMat); ground.receiveShadow = true; scene.add(ground);
+
+const matCanvas = makeCanvas(1024, 430), matTex = texFrom(matCanvas);
+function drawMat() {
+  const th = theme(), g = matCanvas.getContext('2d'), W = matCanvas.width, H = matCanvas.height, px = W / 2.48;
+  g.fillStyle = th.mat; g.fillRect(0, 0, W, H);
+  for (let k = 0; k * 0.025 <= 2.48; k++) { const x = k * 0.025 * px; g.strokeStyle = th.grid + (k % 4 === 0 ? '0.32)' : '0.12)'); g.lineWidth = k % 4 === 0 ? 1.4 : 1; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let k = 0; k * 0.025 <= 1.04; k++) { const y = k * 0.025 * px; g.strokeStyle = th.grid + (k % 4 === 0 ? '0.32)' : '0.12)'); g.lineWidth = k % 4 === 0 ? 1.4 : 1; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = th.grid + '0.5)'; g.lineWidth = 4; g.strokeRect(6, 6, W - 12, H - 12);
+  matTex.needsUpdate = true;
+}
+const matSide = new THREE.MeshStandardMaterial({ color: 0x1a2133, roughness: 0.9 });
+const matMesh = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.004, 1.04), [matSide, matSide, new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.88 }), matSide, matSide, matSide]);
+matMesh.position.set(-0.12, 0.002, 1.10); matMesh.receiveShadow = true; scene.add(matMesh);
+
+const decalCanvas = makeCanvas(1024, 1024), decalTex = texFrom(decalCanvas);
+function drawDecal() {
+  const th = theme(), g = decalCanvas.getContext('2d'), N = 1024, k = N / 1.3, c = N / 2, col = a => th.decal + a + ')';
+  g.clearRect(0, 0, N, N);
+  g.strokeStyle = col(0.5); g.lineWidth = 3; g.setLineDash([18, 12]); g.beginPath(); g.arc(c, c, 0.56 * k, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = col(0.3); g.lineWidth = 2; g.beginPath(); g.arc(c, c, R * k, 0, Math.PI * 2); g.stroke();
+  const m = R * Math.SQRT1_2 * k, a = [c - m, c - m], b = [c + m, c + m];
+  g.strokeStyle = col(0.55); g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  for (const p of [a, b]) { g.beginPath(); g.moveTo(p[0] - 12, p[1] + 12); g.lineTo(p[0] + 12, p[1] - 12); g.stroke(); }
+  g.save(); g.translate(c + 0.36 * k * Math.SQRT1_2, c + 0.36 * k * Math.SQRT1_2); g.rotate(Math.PI / 4);
+  g.fillStyle = col(0.8); g.font = `600 ${Math.round(0.034 * k)}px "Space Grotesk", Inter, sans-serif`; g.textAlign = 'center'; g.direction = 'ltr';
+  g.fillText(UI[lang].dim, 0, -14); g.restore();
+  g.fillStyle = col(0.85); g.beginPath();
+  g.moveTo(c, c - 0.645 * k); g.lineTo(c + 0.034 * k, c - 0.59 * k); g.lineTo(c + 0.012 * k, c - 0.59 * k); g.lineTo(c + 0.012 * k, c - 0.535 * k);
+  g.lineTo(c - 0.012 * k, c - 0.535 * k); g.lineTo(c - 0.012 * k, c - 0.59 * k); g.lineTo(c - 0.034 * k, c - 0.59 * k); g.closePath(); g.fill();
+  g.font = `600 ${Math.round(0.042 * k)}px ${lang === 'ar' ? '"IBM Plex Sans Arabic"' : '"Space Grotesk"'}, Inter, sans-serif`;
+  g.textAlign = 'center'; g.direction = lang === 'ar' ? 'rtl' : 'ltr'; g.fillText(UI[lang].front3d, c, c - 0.47 * k);
+  decalTex.needsUpdate = true;
+}
+const decal = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: decalTex, transparent: true, depthWrite: false }));
+decal.position.y = 0.0008; scene.add(decal);
+
+/* ---------- part builders (modelled in drone coordinates) ---------- */
+const leds = [], props = [];
+let plugG = null;
+function buildArm(i) {
+  const g = new THREE.Group(); g.rotation.y = ANG[i];
+  g.add(mesh(rbox(0.040, GAP - 0.0006, 0.034, 0.004), M.alu, 0.084, YA, 0));
+  const hinge = cylZ(0.0062, 0.036, M.alu, 18); hinge.position.set(0.106, YA, 0); g.add(hinge);
+  const pin = cylZ(0.0022, 0.040, M.silver, 10); pin.position.set(0.106, YA, 0); g.add(pin);
+  const clampA = cylX(0.0135, 0.026, M.alu, 24); clampA.position.set(0.123, YA, 0); g.add(clampA);
+  const tube = cylX(0.010, 0.226, M.tube, 24); tube.position.set(0.225, YA, 0); g.add(tube);
+  g.add(mesh(rbox(0.046, 0.022, 0.034, 0.005), M.plastic, R, YA, 0));
+  g.add(mesh(GEO.mplate || (GEO.mplate = new THREE.CylinderGeometry(0.024, 0.024, 0.002, 32)), M.alu, R, YA + 0.012, 0));
+  const my = YA + 0.013;
+  g.add(mesh(GEO.stator || (GEO.stator = new THREE.CylinderGeometry(0.0205, 0.0205, 0.004, 32)), M.alu, R, my + 0.002, 0));
+  g.add(mesh(GEO.bell || (GEO.bell = new THREE.CylinderGeometry(0.0232, 0.0232, 0.022, 40)), M.bell, R, my + 0.015, 0));
+  g.add(mesh(GEO.band || (GEO.band = new THREE.CylinderGeometry(0.0234, 0.0234, 0.0028, 40)), M.silver, R, my + 0.0225, 0));
+  g.add(mesh(GEO.cap || (GEO.cap = new THREE.CylinderGeometry(0.017, 0.0225, 0.004, 40)), M.bell, R, my + 0.028, 0));
+  g.add(mesh(GEO.adapt || (GEO.adapt = new THREE.CylinderGeometry(0.0095, 0.0095, 0.004, 24)), M.silver, R, my + 0.032, 0));
+  g.add(mesh(GEO.shaft || (GEO.shaft = new THREE.CylinderGeometry(0.003, 0.003, 0.006, 12)), M.silver, R, my + 0.037, 0));
+  const ledMat = new THREE.MeshStandardMaterial({ color: 0xf3f5fa, roughness: 0.35, transparent: true, opacity: 0.92, emissive: 0x000000 });
+  const dome = new THREE.Mesh(GEO.dome || (GEO.dome = new THREE.SphereGeometry(0.016, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), ledMat);
+  dome.scale.y = 0.6; dome.position.set(R, YA - 0.011, 0); g.add(dome);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x30d158, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.scale.setScalar(0.06); glow.position.set(R, YA - 0.019, 0); g.add(glow);
+  leds[i] = { mat: ledMat, glow };
+  g.add(mesh(rbox(0.052, 0.011, 0.025, 0.003), M.esc, 0.215, YA - 0.016, 0));
+  for (const x of [0.198, 0.232]) { const tie = mesh(GEO.tie || (GEO.tie = new THREE.TorusGeometry(0.0125, 0.0011, 6, 28)), M.plastic, x, YA - 0.006, 0); tie.rotation.y = Math.PI / 2; tie.scale.set(1, 1.36, 1); g.add(tie); }
+  for (let k = -1; k <= 1; k++) g.add(tubeBetween(V(0.241, YA - 0.0135, k * 0.004), V(0.302, YA - 0.0115, k * 0.004), 0.0011, M.black, 6));
+  const lead = [V(0.189, YA - 0.014, 0.006), V(0.16, YA - 0.013, 0.012), V(0.125, YA - 0.011, 0.0225), V(0.10, 0.243, 0.024), V(0.075, 0.2475, 0.018), V(0.061, 0.2475, 0.013)];
+  g.add(curveTube(lead, 0.0018, M.red));
+  g.add(mesh(rbox(0.013, 0.0056, 0.008, 0.001), M.xtFlash, 0.0535, 0.2475, 0.013));
+  const st = new THREE.Mesh(GEO.sticker || (GEO.sticker = new THREE.PlaneGeometry(0.012, 0.018).rotateX(-Math.PI / 2).rotateY(-Math.PI / 2)), stickerMat[i]);
+  st.position.set(0.155, YA + 0.0102, 0); g.add(st);
+  for (const x of [0.116, 0.130]) { const s = screwObj('cap', 2.5, 10); s.position.set(x, YA + 0.0135, 0); s.traverse(o => { if (o.isMesh && o.material === M.screw) o.material = M.armScrew; }); g.add(s); }
+  for (const z of [-0.0172, 0.0172]) { const s = screwObj('cap', 3, 6); s.position.set(R, YA, z); s.quaternion.setFromUnitVectors(Y_AXIS, V(0, 0, Math.sign(z))); s.traverse(o => { if (o.isMesh && o.material === M.screw) o.material = M.armScrew; }); g.add(s); }
+  return G(g);
+}
+function buildRail(x) {
+  const t = cylZ(0.005, 0.32, M.rail, 16); t.position.set(x, RAIL_Y, 0);
+  const g = G(t);
+  for (const z of [-0.1615, 0.1615]) { const c = cylZ(0.0056, 0.003, M.plastic, 16); c.position.set(x, RAIL_Y, z); g.add(c); }
+  return g;
+}
+function hanger(top) {
+  const s = top ? 1 : -1;
+  GEO.hRing = GEO.hRing || new THREE.TorusGeometry(0.0072, 0.0021, 8, 24);
+  GEO.hGas = GEO.hGas || new THREE.TorusGeometry(0.0057, 0.0009, 6, 24);
+  return G(mesh(rbox(0.014, 0.012, 0.012, 0.002), M.plastic, 0, s * 0.010, 0), mesh(GEO.hRing, M.plastic), mesh(GEO.hGas, M.rubber));
+}
+const HB = [[0, 0, 0.009], [0.052, 0, 0.006], [-0.052, 0, 0.006], [0, -0.052, 0.006], [0, -0.066, 0.05, 0.007, 0.0035], [0.066, 0, 0.007, 0.05, 0.0035], [-0.066, 0, 0.007, 0.05, 0.0035]];
+const HT = [[0, 0.06, 0.034, 0.012, 0.004], [0.052, 0, 0.006], [-0.052, 0, 0.006], [0, -0.066, 0.05, 0.007, 0.0035], [0.066, 0, 0.007, 0.05, 0.0035], [-0.066, 0, 0.007, 0.05, 0.0035]];
+const HU = [[0, -0.035, 0.0045], [0.025, 0, 0.004], [-0.028, 0, 0.011], [0, 0.036, 0.03, 0.008, 0.004]];
+const HBB = [[0.037, 0.05, 0.004, 0.022, 0.0019], [-0.037, 0.05, 0.004, 0.022, 0.0019], [0.037, -0.05, 0.004, 0.022, 0.0019], [-0.037, -0.05, 0.004, 0.022, 0.0019], [0, 0, 0.012]];
+const HP = [[0.029, 0.0245, 0.0014], [-0.029, 0.0245, 0.0014], [0.029, -0.0245, 0.0014], [-0.029, -0.0245, 0.0014], [0, 0, 0.008]];
+function buildBBoard() {
+  const g = G(mesh(plate(0.12, 0.128, 0.01, HBB), M.plate, 0, 0.208, 0));
+  GEO.clip = GEO.clip || new THREE.TorusGeometry(0.0068, 0.0017, 8, 20, Math.PI);
+  for (const [sx, sz] of QUAD) {
+    const x = sx * RAIL_X, z = sz * 0.03;
+    g.add(mesh(rbox(0.012, 0.0062, 0.014, 0.002), M.plastic, x, 0.2131, z));
+    const r = mesh(GEO.clip, M.plastic, x, RAIL_Y, z); r.rotation.z = Math.PI; g.add(r);
+  }
+  return g;
+}
+function buildLeg(sx, sz) {
+  const top = V(sx * 0.068, YB - 0.010, sz * 0.03), bot = V(sx * 0.118, 0.016, sz * 0.10);
+  return G(
+    mesh(rbox(0.022, 0.020, 0.030, 0.003), M.plastic, top.x, top.y, top.z),
+    tubeBetween(V(top.x, YB - 0.016, top.z), bot, 0.008, M.leg, 18),
+    mesh(rbox(0.030, 0.022, 0.024, 0.004), M.plastic, bot.x, 0.012, bot.z),
+    tubeBetween(V(bot.x - 0.06, 0.0055, bot.z), V(bot.x + 0.06, 0.0055, bot.z), 0.0055, M.foot, 14),
+    (() => { const c = cylX(0.0062, 0.004, M.rubber, 12); c.position.set(bot.x - 0.061, 0.0055, bot.z); return c; })(),
+    (() => { const c = cylX(0.0062, 0.004, M.rubber, 12); c.position.set(bot.x + 0.061, 0.0055, bot.z); return c; })()
+  );
+}
+function buildPDB() {
+  const y = YB + PT + 0.006, g = G(mesh(rbox(0.06, 0.0016, 0.06, 0.004, 0.0003), M.pcb, 0, y + 0.0008, 0));
+  GEO.pad = GEO.pad || new THREE.BoxGeometry(0.008, 0.0005, 0.005);
+  for (let i = 0; i < 4; i++) {
+    const p = armLocal(i, 0.024, y + 0.0018, 0.006); const pad = mesh(GEO.pad, M.gold, p.x, p.y, p.z); pad.rotation.y = ANG[i]; g.add(pad);
+    g.add(tubeBetween(armLocal(i, 0.024, y + 0.0025, 0.006), armLocal(i, 0.033, 0.2475, 0.013), 0.0015, M.red, 8));
+    const f = mesh(rbox(0.012, 0.0058, 0.0085, 0.001), M.xtFlash); f.position.copy(armLocal(i, 0.040, 0.2475, 0.013)); f.rotation.y = ANG[i]; g.add(f);
+  }
+  g.add(mesh(new THREE.BoxGeometry(0.014, 0.0006, 0.006), M.gold, 0, y + 0.0019, 0.024));
+  g.add(mesh(new THREE.BoxGeometry(0.008, 0.002, 0.006), M.chip, -0.012, y + 0.0026, -0.01));
+  g.add(mesh(new THREE.BoxGeometry(0.005, 0.0025, 0.005), M.chip, 0.012, y + 0.0028, -0.008));
+  return g;
+}
+function buildPM() {
+  const y = YB + PT;
+  return G(
+    mesh(new THREE.BoxGeometry(0.022, 0.002, 0.028), M.foam, 0, y + 0.001, 0.054),
+    mesh(rbox(0.024, 0.0016, 0.030, 0.002, 0.0003), M.pcb, 0, y + 0.0028, 0.054),
+    mesh(new THREE.BoxGeometry(0.012, 0.0018, 0.004), M.gold, 0.004, y + 0.0045, 0.058),
+    mesh(new THREE.BoxGeometry(0.006, 0.0018, 0.006), M.chip, 0.006, y + 0.0045, 0.048),
+    mesh(new THREE.BoxGeometry(0.008, 0.004, 0.005), M.conn, -0.007, y + 0.0056, 0.043),
+    tubeBetween(V(0.004, y + 0.004, 0.040), V(0.004, 0.2455, 0.029), 0.0016, M.red, 8),
+    tubeBetween(V(-0.002, y + 0.004, 0.040), V(-0.002, 0.2455, 0.029), 0.0016, M.black, 8)
+  );
+}
+function buildXH() {
+  return G(
+    mesh(rbox(0.026, 0.012, 0.007, 0.002), M.plastic),
+    mesh(rbox(0.0158, 0.0082, 0.012, 0.0015), M.xt, 0, 0, 0.0035),
+    mesh(new THREE.BoxGeometry(0.0024, 0.0024, 0.0006), M.tab, -0.0045, 0.0043, 0.0095),
+    tubeBetween(V(0.003, -0.002, -0.0035), V(0.004, -0.002, -0.009), 0.0016, M.red, 8),
+    tubeBetween(V(-0.003, -0.002, -0.0035), V(-0.002, -0.002, -0.009), 0.0016, M.black, 8)
+  );
+}
+function buildFC() {
+  const y = FC_Y0, hb = FC_H * 0.62, hm = FC_H * 0.38;
+  const g = G(mesh(rbox(FC_W, hb, FC_L, 0.004), M.fcBase, 0, y + hb / 2, 0), mesh(rbox(0.042, hm, 0.050, 0.004), M.fcMod, 0, y + hb + hm / 2, -0.012));
+  const d = new THREE.Mesh(new THREE.PlaneGeometry(0.036, 0.044), M.fcTop); d.rotation.x = -Math.PI / 2; d.position.set(0, y + FC_H + 0.0002, -0.012); g.add(d);
+  const rear = FC_L / 2 + 0.001, front = -FC_L / 2 - 0.001;
+  for (const [x, w] of [[-0.019, 0.008], [-0.004, 0.012], [0.011, 0.012], [0.022, 0.006]]) g.add(mesh(new THREE.BoxGeometry(w, 0.0045, 0.004), M.conn, x, PORT_Y, rear));
+  for (const [x, w] of [[-0.010, 0.008], [0.004, 0.008], [0.017, 0.008]]) g.add(mesh(new THREE.BoxGeometry(w, 0.0045, 0.004), M.conn, x, PORT_Y, front));
+  g.add(mesh(new THREE.BoxGeometry(0.003, 0.001, 0.003), M.fcLed, 0.018, y + hb + 0.0002, 0.03));
+  return g;
+}
+function buildGPS() {
+  const y0 = YU + PT, z = -0.035, g = new THREE.Group();
+  g.add(mesh(rbox(0.022, 0.006, 0.022, 0.003), M.plastic, 0, y0 + 0.003, z));
+  g.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.046, 16), M.silver, 0, y0 + 0.029, z));
+  g.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.003, 32), M.plastic, 0, y0 + 0.0535, z));
+  g.add(mesh(new THREE.CylinderGeometry(0.025, 0.026, 0.013, 48), M.gps, 0, y0 + 0.0615, z));
+  const top = new THREE.Mesh(new THREE.CircleGeometry(0.0245, 48), M.gpsTop); top.rotation.x = -Math.PI / 2; top.position.set(0, y0 + 0.0682, z); g.add(top);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0256, 0.0012, 8, 48), M.gpsLed); ring.rotation.x = Math.PI / 2; ring.position.set(0, y0 + 0.064, z); g.add(ring);
+  g.add(mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.002, 16), M.safety, 0.012, y0 + 0.069, z + 0.009));
+  g.add(tubeBetween(V(0.0045, y0 + 0.006, z), V(0.0045, y0 + 0.052, z), 0.0011, M.black, 6));
+  return g;
+}
+function buildTelem() {
+  const y0 = YU + PT, cx = 0.025, cz = 0.031;
+  const sma = mesh(new THREE.CylinderGeometry(0.0032, 0.0032, 0.008, 12).rotateX(Math.PI / 2), M.gold, cx, y0 + 0.0055, cz + 0.031);
+  return G(mesh(rbox(0.026, 0.011, 0.054, 0.002), M.radio, cx, y0 + 0.0055, cz), sma, tubeBetween(V(cx, y0 + 0.0055, cz + 0.034), V(cx, y0 + 0.092, cz + 0.058), 0.0042, M.antenna, 16));
+}
+function buildBattery() {
+  const w = 0.068, h = 0.058, l = 0.16, cy = 0.2065 - h / 2, cz = -0.005;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), [M.batSide, M.batSide, M.batTop, M.batTop, M.batEnd, M.batEnd]);
+  b.position.set(0, cy, cz); b.castShadow = b.receiveShadow = true;
+  const ptsR = [V(0.012, cy + 0.012, cz + l / 2), V(0.03, cy + 0.016, cz + l / 2 + 0.012), V(0.052, 0.207, 0.09), V(0.05, 0.228, 0.098), V(0.02, 0.243, 0.108), V(0.0025, 0.243, 0.113)];
+  const ptsB = ptsR.map((p, k) => p.clone().add(V(k === ptsR.length - 1 ? -0.005 : 0, k === ptsR.length - 1 ? 0 : 0.005, 0)));
+  plugG = G(mesh(rbox(0.0158, 0.0082, 0.016, 0.0015), M.xt, 0, 0.243, 0.095), tubeBetween(V(0.0025, 0.243, 0.103), V(0.0025, 0.243, 0.122), 0.0024, M.red, 10), tubeBetween(V(-0.0025, 0.243, 0.103), V(-0.0025, 0.243, 0.122), 0.0024, M.black, 10));
+  return G(b, curveTube(ptsR, 0.0024, M.red), curveTube(ptsB, 0.0024, M.black), plugG);
+}
+function buildStrap() {
+  const s = drawRR(new THREE.Shape(), 0, 0, 0.0785, 0.0665, 0.006);
+  s.holes.push(drawRR(new THREE.Path(), 0, 0, 0.0705, 0.0625, 0.004));
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.018, bevelEnabled: false, curveSegments: 6 }); geo.translate(0, 0, -0.009);
+  return G(mesh(geo, M.strap), mesh(new THREE.BoxGeometry(0.016, 0.003, 0.0182), M.tab, 0.02, -0.0333, 0));
+}
+function bladeGeo(dir) {
+  const N = 28, K = 12, ring = 2 * K, r0 = 0.011, r1 = 0.197, P = 0.1397, pos = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, r = r0 + (r1 - r0) * t;
+    let c = 0.016 + 0.026 * Math.sin(Math.PI * Math.min(1, t * 1.5 + 0.08)) * (1 - 0.35 * t) + 0.004 * (1 - t);
+    if (t > 0.9) c *= Math.sqrt(Math.max(0.05, 1 - ((t - 0.9) / 0.1) ** 2));
+    const th = c * 0.11 * (1 - 0.5 * t) + 0.0008 + (t < 0.1 ? 0.003 * (1 - t / 0.1) : 0);
+    const tw = Math.min(0.62, Math.atan(P / (2 * Math.PI * r))), cs = Math.cos(tw), sn = Math.sin(tw);
+    for (let j = 0; j < ring; j++) {
+      const up = j < K, k = up ? j : ring - 1 - j, u = k / (K - 1);
+      const s = c * (1 - Math.cos(Math.PI * u)) / 2, cam = 0.03 * c * Math.sin(Math.PI * u);
+      const ht = th * 0.5 * Math.pow(Math.sin(Math.PI * u), 0.85) * (1 - 0.2 * u);
+      const y0 = up ? cam + ht : cam - ht * 0.55, z0 = dir * (s - 0.3 * c);
+      pos.push(r, cs * y0 - dir * sn * z0, cs * z0 + dir * sn * y0);
+    }
+  }
+  for (let i = 0; i < N; i++) for (let j = 0; j < ring; j++) {
+    const a = i * ring + j, b = i * ring + (j + 1) % ring, c2 = (i + 1) * ring + j, d = (i + 1) * ring + (j + 1) % ring;
+    idx.push(a, b, c2, b, d, c2);
+  }
+  const lastRow = N * ring, tc = pos.length / 3; let sx = 0, sy = 0, sz = 0;
+  for (let j = 0; j < ring; j++) { sx += pos[(lastRow + j) * 3]; sy += pos[(lastRow + j) * 3 + 1]; sz += pos[(lastRow + j) * 3 + 2]; }
+  pos.push(sx / ring, sy / ring, sz / ring);
+  for (let j = 0; j < ring; j++) idx.push(lastRow + j, tc, lastRow + (j + 1) % ring);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+const BLADE = { ccw: bladeGeo(1), cw: bladeGeo(-1) };
+function buildProp(i) {
+  const holder = new THREE.Group(); holder.position.copy(armLocal(i, R, 0.302, 0));
+  const spin = new THREE.Group(); holder.add(spin);
+  const bg = SPIN[i] > 0 ? BLADE.ccw : BLADE.cw;
+  const b1 = mesh(bg, M.prop), b2 = mesh(bg, M.prop); b2.rotation.y = Math.PI;
+  GEO.hub = GEO.hub || new THREE.CylinderGeometry(0.0125, 0.0135, 0.008, 32);
+  GEO.hubc = GEO.hubc || new THREE.CylinderGeometry(0.006, 0.0065, 0.002, 24);
+  spin.add(b1, b2, mesh(GEO.hub, M.prop), mesh(GEO.hubc, M.silver, 0, 0.005, 0));
+  spin.rotation.y = i * 0.7;
+  GEO.disc = GEO.disc || new THREE.CircleGeometry(0.197, 64).rotateX(-Math.PI / 2);
+  const disc = new THREE.Mesh(GEO.disc, new THREE.MeshBasicMaterial({ map: blurTex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  disc.position.y = 0.0015; holder.add(disc);
+  props[i] = { spin, disc };
+  return G(holder);
+}
+function buildCC() {
+  const mg = ghost(M.green), mc = ghost(M.chip), ms = ghost(M.silver), mn = ghost(M.nylon), z = 0.12, top = RAIL_Y - 0.016 - PT, by = top - 0.0088;
+  const g = new THREE.Group();
+  for (const [sx, sz] of QUAD) g.add(mesh(GEO.ccso || (GEO.ccso = new THREE.CylinderGeometry(0.0025, 0.0025, 0.008, 6)), mn, sx * 0.029, top - 0.004, z + sz * 0.0245));
+  g.add(mesh(rbox(0.085, 0.0016, 0.056, 0.003, 0.0003), mg, 0, by, z));
+  g.add(mesh(new THREE.BoxGeometry(0.014, 0.0025, 0.014), mc, -0.005, by - 0.002, z));
+  g.add(mesh(new THREE.BoxGeometry(0.017, 0.013, 0.015), ms, 0.034, by - 0.0075, z - 0.012));
+  g.add(mesh(new THREE.BoxGeometry(0.017, 0.013, 0.015), ms, 0.034, by - 0.0075, z + 0.008));
+  g.add(mesh(new THREE.BoxGeometry(0.051, 0.0085, 0.005), mc, -0.006, by - 0.005, z + 0.025));
+  return g;
+}
+function buildDCM() {
+  const ma = ghost(M.alu), mc = ghost(M.cam), ml = ghost(M.lens), mp = ghost(M.plastic), g = new THREE.Group();
+  for (const sx of [-1, 1]) g.add(mesh(rbox(0.014, 0.016, 0.016, 0.003), mp, sx * RAIL_X, RAIL_Y - 0.002, -0.148));
+  g.add(mesh(rbox(0.10, 0.003, 0.022, 0.003), ma, 0, RAIL_Y - 0.0115, -0.150));
+  const arm = mesh(rbox(0.06, 0.003, 0.03, 0.002), ma, 0, RAIL_Y - 0.022, -0.162); arm.rotation.x = 0.6; g.add(arm);
+  g.add(mesh(rbox(0.09, 0.025, 0.025, 0.006), mc, 0, RAIL_Y - 0.036, -0.172));
+  for (const [x, rr] of [[-0.032, 0.005], [-0.012, 0.004], [0.012, 0.004], [0.032, 0.005]]) {
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 0.002, 20).rotateX(Math.PI / 2), ml); l.position.set(x, RAIL_Y - 0.036, -0.1848); g.add(l);
+  }
+  return g;
+}
+
+/* ---------- part registry & motion ---------- */
+const parts = [], byId = {}, pickables = [];
+function reg(p) { parts.push(p); byId[p.id] = p; scene.add(p.obj); p.obj.traverse(o => { if (o.isMesh) { o.userData.pid = p.id; pickables.push(o); } }); return p; }
+function fly(id, obj, info, step, a, b, o = {}) {
+  obj.position.set(0, 0, 0); obj.quaternion.identity(); obj.updateMatrixWorld(true);
+  const c = new THREE.Box3().setFromObject(obj).getCenter(V());
+  const trayQ = o.q || new THREE.Quaternion();
+  obj.quaternion.copy(trayQ); obj.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(obj), qc = c.clone().applyQuaternion(trayQ);
+  obj.quaternion.identity();
+  const trayC = V(o.slot[0], MAT_TOP + qc.y - bb.min.y, o.slot[1]);
+  return reg({ id, obj, info, kind: 'fly', t0: at(step, a), t1: at(step, b), c, cA: c.clone(), QA: new THREE.Quaternion(), trayQ, trayC,
+    appr: (o.appr || V(0, 1, 0)).normalize(), adist: o.adist !== undefined ? o.adist : 0.06, arc: o.arc !== undefined ? o.arc : 0.1 + 0.22 * trayC.distanceTo(c), ex: o.ex || V(), arm: o.arm });
+}
+function spawn(id, obj, info, pos, q, step, a, b, o = {}) {
+  obj.position.set(0, 0, 0); obj.quaternion.identity(); obj.updateMatrixWorld(true);
+  const c = new THREE.Box3().setFromObject(obj).getCenter(V());
+  const QA = q ? q.clone() : new THREE.Quaternion();
+  const axis = (o.axis || V(0, 1, 0).applyQuaternion(QA)).normalize();
+  return reg({ id, obj, info, kind: 'spawn', t0: at(step, a), t1: at(step, b), c, cA: pos.clone().add(c.clone().applyQuaternion(QA)), QA, axis,
+    adist: o.adist !== undefined ? o.adist : 0.035, turns: o.turns || 0, loose: o.loose || 0,
+    tt0: o.tight ? at(o.tight[0], o.tight[1]) : 0, tt1: o.tight ? at(o.tight[0], o.tight[2]) : 0, ex: o.ex || V(), size: o.size });
+}
+function scr(id, kind, d, len, pos, down, step, a, b, o = {}) {
+  return spawn(id, screwObj(kind, d, len), 'screw', pos, down ? qX(Math.PI) : null, step, a, b, Object.assign({ turns: 6, adist: 0.03, size: `M${d}×${len}` }, o));
+}
+const tC = V(), tPre = V(), tV = V(), tP = V(), tA = V();
+const tQ = new THREE.Quaternion(), tQ2 = new THREE.Quaternion();
+const Hq = new THREE.Quaternion(), Ht = V(), tE = new THREE.Euler();
+let hoverOn = false;
+function present(p, T) {
+  const u = (T - STEPS[1].start) / STEPS[1].dur - p.arm * 0.05;
+  if (u <= 0.04 || u >= 0.92) return;
+  const w = clamp((u - 0.04) / 0.85);
+  tC.y += 0.075 * Math.sin(Math.PI * w);
+  tQ2.setFromAxisAngle(Z_AXIS, 2 * Math.PI * ease(clamp((w - 0.18) / 0.64)));
+  tQ.premultiply(tQ2);
+}
+function pose(p, T, e) {
+  const o = p.obj, r = clamp((T - p.t0) / Math.max(1e-6, p.t1 - p.t0)), done = r >= 1;
+  let sc = 1;
+  if (p.kind === 'fly') {
+    o.visible = true;
+    if (r <= 0) { tC.copy(p.trayC); tQ.copy(p.trayQ); if (p.arm !== undefined) present(p, T); }
+    else if (done) { tC.copy(p.cA); tQ.copy(p.QA); }
+    else {
+      const k = 0.72;
+      tPre.copy(p.cA).addScaledVector(p.appr, p.adist);
+      if (r < k) { const w = ease(r / k); tC.lerpVectors(p.trayC, tPre, w); tC.y += Math.sin(Math.PI * w) * p.arc; tQ.copy(p.trayQ).slerp(p.QA, w); }
+      else { tC.lerpVectors(tPre, p.cA, easeOut((r - k) / (1 - k))); tQ.copy(p.QA); }
+    }
+  } else {
+    if (r <= 0) { o.visible = false; return; }
+    o.visible = true;
+    let d = (1 - ease(r)) * p.adist;
+    if (p.loose) d += p.loose * (1 - ease(clamp((T - p.tt0) / Math.max(1e-6, p.tt1 - p.tt0))));
+    tC.copy(p.cA).addScaledVector(p.axis, d);
+    tQ.copy(p.QA);
+    if (p.turns) { tQ2.setFromAxisAngle(Y_AXIS, p.turns * 2 * Math.PI * d / (p.adist + p.loose)); tQ.multiply(tQ2); }
+    sc = r < 0.2 ? Math.max(0.001, backOut(r / 0.2)) : 1;
+  }
+  if (done && e > 0.0005) tC.addScaledVector(p.ex, e);
+  tV.copy(p.c).multiplyScalar(sc).applyQuaternion(tQ);
+  tP.copy(tC).sub(tV);
+  if (done && hoverOn) { tP.applyQuaternion(Hq).add(Ht); tQ.premultiply(Hq); }
+  o.position.copy(tP); o.quaternion.copy(tQ); o.scale.setScalar(sc);
+}
+
+/* ---------- build the kit ---------- */
+for (let i = 0; i < 4; i++) {
+  const d = armDir(i);
+  fly('arm' + i, buildArm(i), 'arm', 5, 0.06 + i * 0.08, 0.38 + i * 0.08, { slot: [-1.27 + i * 0.085, 0.80], q: new THREE.Quaternion().setFromUnitVectors(d, V(0, 0, -1)), appr: d.clone().add(V(0, 0.35, 0)), adist: 0.13, ex: d.clone().multiplyScalar(0.1), arm: i });
+}
+// step 2: slide bars, hangers, platform board
+QUAD.forEach(([sx, sz], k) => spawn('ht' + k, hanger(true), 'hanger', V(sx * RAIL_X, RAIL_Y, sz * 0.07), null, 2, 0.06 + k * 0.03, 0.2 + k * 0.03, { axis: V(0, 1, 0), adist: 0.03, ex: V(0, -0.045, 0) }));
+const HBP = [[1, 0.095], [-1, 0.095], [1, 0.145], [-1, 0.145]];
+HBP.forEach(([sx, z], k) => spawn('hb' + k, hanger(false), 'hanger', V(sx * RAIL_X, RAIL_Y, z), null, 2, 0.16 + k * 0.03, 0.3 + k * 0.03, { axis: V(0, -1, 0), adist: 0.03, ex: V(0, -0.09, 0) }));
+[-1, 1].forEach((sx, k) => fly('rail' + k, buildRail(sx * RAIL_X), 'rail', 2, 0.30 + k * 0.06, 0.62 + k * 0.06, { slot: [-0.66, 1.12 + k * 0.05], q: qY(Math.PI / 2), appr: V(0, 0, -1), adist: 0.30, ex: V(0, -0.07, 0) }));
+fly('plat', G(mesh(plate(0.095, 0.075, 0.008, HP), M.plate, 0, RAIL_Y - 0.016 - PT, 0.12)), 'plat', 2, 0.62, 0.84, { slot: [-0.70, 1.33], appr: V(0, -1, 0), adist: 0.05, ex: V(0, -0.12, 0) });
+HBP.forEach(([sx, z], k) => scr('sp' + k, 'sunk', 2.5, 6, V(sx * RAIL_X, RAIL_Y - 0.016 - PT, z), true, 2, 0.84 + k * 0.03, 0.9 + k * 0.025, { ex: V(0, -0.14, 0) }));
+// step 3: bottom plate, landing gear, battery board
+fly('bottom', G(mesh(plate(0.16, 0.16, 0.016, HB), M.plate, 0, YB, 0)), 'bottom', 3, 0.05, 0.28, { slot: [-0.82, 0.72], adist: 0.07, ex: V(0, -0.02, 0) });
+QUAD.forEach(([sx, sz], k) => scr('sb' + k, 'cap', 2.5, 6, V(sx * RAIL_X, YB + PT, sz * 0.07), false, 3, 0.27 + k * 0.03, 0.36 + k * 0.03, { ex: V(0, 0.02, 0) }));
+LEGQ.forEach(([sx, sz], i) => fly('leg' + i, buildLeg(sx, sz), 'leg', 3, 0.38 + i * 0.05, 0.56 + i * 0.05, { slot: [-1.28 + i * 0.13, 1.32], q: qX(-Math.PI / 2), appr: V(0, -1, 0), adist: 0.06, ex: V(sx * 0.05, -0.10, sz * 0.03) }));
+LEGQ.forEach(([sx, sz], i) => [-1, 1].forEach((j, n) => { const k = i * 2 + n; scr('sl' + k, 'cap', 3, 8, V(sx * 0.068, YB + PT, sz * 0.03 + j * 0.007), false, 3, 0.6 + k * 0.02, 0.66 + k * 0.02, { ex: V(sx * 0.05, 0.03, sz * 0.03) }); }));
+fly('bboard', buildBBoard(), 'bboard', 3, 0.72, 0.86, { slot: [-0.60, 0.93], appr: V(0, -1, 0), adist: 0.05, ex: V(0, -0.13, 0) });
+spawn('pad', G(mesh(new THREE.BoxGeometry(0.11, 0.0015, 0.12), M.rubber)), 'pad', V(0, 0.20725, 0), null, 3, 0.84, 0.89, { axis: V(0, -1, 0), adist: 0.02, ex: V(0, -0.15, 0) });
+QUAD.forEach(([sx, sz], k) => scr('sbb' + k, 'sunk', 3, 8, V(sx * RAIL_X, 0.2065, sz * 0.03), true, 3, 0.87 + k * 0.02, 0.92 + k * 0.02, { ex: V(0, -0.15, 0) }));
+// step 4: power
+QUAD.forEach(([sx, sz], k) => scr('s14_' + k, 'cap', 3, 14, V(sx * 0.024, YB, sz * 0.024), true, 4, 0.05 + k * 0.03, 0.15 + k * 0.03, { ex: V(0, -0.05, 0) }));
+GEO.ns = cylGeo(0.0028, 0.0028, 0.006, 6, 0.003);
+QUAD.forEach(([sx, sz], k) => spawn('ns' + k, G(mesh(GEO.ns, M.nylon)), 'ns', V(sx * 0.024, YB + PT, sz * 0.024), null, 4, 0.16 + k * 0.03, 0.26 + k * 0.03, { axis: V(0, 1, 0), adist: 0.04, turns: 3, ex: V(0, 0.02, 0) }));
+fly('pdb', buildPDB(), 'pdb', 4, 0.28, 0.50, { slot: [-0.20, 0.82], adist: 0.05, ex: V(0, 0.035, 0) });
+QUAD.forEach(([sx, sz], k) => spawn('nut' + k, nutObj(), 'nut', V(sx * 0.024, YB + PT + 0.006 + 0.0016, sz * 0.024), null, 4, 0.50 + k * 0.03, 0.58 + k * 0.03, { axis: V(0, 1, 0), adist: 0.03, turns: 4, ex: V(0, 0.05, 0) }));
+spawn('xh', buildXH(), 'xh', V(0, YB + PT + 0.006, 0.077), null, 4, 0.60, 0.72, { axis: V(0, 0, 1), adist: 0.05, ex: V(0, 0.01, 0.06) });
+fly('pm', buildPM(), 'pm', 4, 0.72, 0.88, { slot: [-0.20, 0.70], adist: 0.04, ex: V(0, 0.03, 0) });
+// steps 5-6: arm clamp screws (X tightening order)
+const XORD = [];
+for (const pos of [0.072, 0.096]) for (let i = 0; i < 4; i++) XORD.push([i, pos]);
+XORD.forEach(([i, x], k) => scr('sab' + k, 'cap', 3, 8, armLocal(i, x, YB, 0), true, 5, 0.66 + k * 0.033, 0.74 + k * 0.03, { loose: 0.003, tight: [6, 0.42 + k * 0.016, 0.47 + k * 0.016], ex: armDir(i).multiplyScalar(0.1).add(V(0, -0.06, 0)) }));
+fly('top', G(mesh(plate(0.16, 0.16, 0.016, HT), M.plate, 0, YT, 0)), 'top', 6, 0.04, 0.22, { slot: [-0.82, 0.93], adist: 0.07, ex: V(0, 0.07, 0) });
+XORD.forEach(([i, x], k) => scr('sat' + k, 'cap', 3, 8, armLocal(i, x, YT + PT, 0), false, 6, 0.20 + k * 0.027, 0.28 + k * 0.027, { ex: armDir(i).multiplyScalar(0.1).add(V(0, 0.11, 0)) }));
+spawn('tape', G(mesh(new THREE.BoxGeometry(0.046, 0.002, 0.09), M.foam)), 'tape', V(0, YT + PT + 0.001, 0), null, 6, 0.50, 0.56, { axis: V(0, 1, 0), adist: 0.02, ex: V(0, 0.085, 0) });
+fly('fc', buildFC(), 'fc', 6, 0.55, 0.72, { slot: [-0.32, 0.74], adist: 0.05, ex: V(0, 0.10, 0) });
+const SOP = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz]) => [sx * 0.045, sz * 0.06]);
+GEO.so = cylGeo(0.0028, 0.0028, 0.050, 16, 0.025);
+SOP.forEach(([x, z], k) => spawn('so' + k, G(mesh(GEO.so, M.silver)), 'so', V(x, YT + PT, z), null, 6, 0.70 + k * 0.025, 0.80 + k * 0.025, { axis: V(0, 1, 0), adist: 0.05, turns: 3, ex: V(0, 0.12, 0) }));
+fly('upper', G(mesh(plate(0.12, 0.128, 0.012, HU), M.plate, 0, YU, 0)), 'upper', 6, 0.80, 0.92, { slot: [-0.60, 0.72], adist: 0.06, ex: V(0, 0.17, 0) });
+SOP.forEach(([x, z], k) => scr('su' + k, 'pan', 3, 8, V(x, YU + PT, z), false, 6, 0.89 + k * 0.02, 0.94 + k * 0.02, { ex: V(0, 0.19, 0) }));
+// step 7 onwards
+fly('gps', buildGPS(), 'gps', 7, 0.08, 0.45, { slot: [-0.32, 0.95], adist: 0.08, ex: V(0, 0.24, 0) });
+fly('telem', buildTelem(), 'telem', 7, 0.48, 0.80, { slot: [-0.16, 0.98], adist: 0.05, ex: V(0, 0.21, 0) });
+fly('cc', buildCC(), 'cc', 9, 0.08, 0.45, { slot: [-0.55, 1.33], appr: V(0, -1, 0), adist: 0.05, ex: V(0, -0.18, 0) });
+fly('dcm', buildDCM(), 'dcm', 9, 0.48, 0.86, { slot: [-0.62, 1.52], appr: V(0, 0, -1), adist: 0.08, ex: V(0, -0.08, -0.1) });
+fly('bat', buildBattery(), 'bat', 10, 0.06, 0.42, { slot: [-0.02, 0.80], appr: V(0, -1, 0), adist: 0.08, ex: V(0, -0.22, 0) });
+[-1, 1].forEach((sz, k) => spawn('strap' + k, buildStrap(), 'strap', V(0, 0.17925, sz * 0.05), null, 10, 0.45 + k * 0.1, 0.6 + k * 0.1, { axis: V(0, -1, 0), adist: 0.03, ex: V(0, -0.22, 0) }));
+const PROP_SLOTS = [[0.43, 0.82], [0.86, 0.82], [0.43, 1.25], [0.86, 1.25]];
+for (let i = 0; i < 4; i++) fly('prop' + i, buildProp(i), 'prop', 11, 0.06 + i * 0.1, 0.32 + i * 0.1, { slot: PROP_SLOTS[i], adist: 0.06, ex: armDir(i).multiplyScalar(0.1).add(V(0, 0.12, 0)) });
+
+/* ---------- wiring, rotation arrows, power flow (move with the drone) ---------- */
+const rig = new THREE.Group(); scene.add(rig);
+const cables = [];
+function cable(points, color, step, a, b) {
+  const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal'), len = curve.getLength();
+  const segs = Math.max(24, Math.round(len * 700));
+  const tex = texFrom(flowCanvas, false); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(Math.max(1, len / 0.016), 1);
+  const col = new THREE.Color(color);
+  const mat = new THREE.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.3), roughness: 0.55, emissive: col, emissiveMap: tex, emissiveIntensity: 0.15 });
+  mat.envMapIntensity = 0.2;
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, 0.0014, 6, false), mat); m.visible = false; rig.add(m);
+  const c = { m, mat, tex, segs, t0: at(step, a), t1: at(step, b) }; cables.push(c); return c;
+}
+cable([V(-0.007, 0.2445, 0.043), V(-0.009, 0.252, 0.050), V(-0.013, 0.259, 0.058), V(-0.016, 0.266, 0.0605), V(-0.018, 0.2715, 0.058), portPt('POWER1')], C_OR, 8, 0.08, 0.20);
+for (let i = 0; i < 4; i++) cable([armLocal(i, 0.19, YA - 0.0155, -0.006), armLocal(i, 0.15, YA - 0.0125, -0.008), armLocal(i, 0.118, YA - 0.010, -0.017), armLocal(i, 0.095, 0.2412, -0.022), armLocal(i, 0.062, 0.2412, -0.022), armLocal(i, 0.040, 0.256, -0.018), V(-0.004 + (i - 1.5) * 0.0016, 0.257, 0.050), V(-0.004 + (i - 1.5) * 0.0012, 0.266, 0.0605), V(-0.004, 0.2715, 0.058), portPt('IO')], C_CY, 8, 0.22 + i * 0.045, 0.30 + i * 0.045);
+const ledCables = [];
+for (let i = 0; i < 4; i++) ledCables.push(cable([armLocal(i, R - 0.012, YA - 0.015, 0.004), armLocal(i, 0.295, YA - 0.004, 0.0108), armLocal(i, 0.15, YA - 0.003, 0.0108), armLocal(i, 0.118, YA - 0.002, 0.0158), armLocal(i, 0.095, 0.252, 0.026), armLocal(i, 0.062, 0.252, 0.026), armLocal(i, 0.040, 0.259, 0.02), V(0.011 + (i - 1.5) * 0.0016, 0.259, 0.050), V(0.011 + (i - 1.5) * 0.0012, 0.266, 0.0605), V(0.011, 0.2715, 0.058), portPt('FMU')], C_VI, 8, 0.45 + i * 0.035, 0.52 + i * 0.035));
+cable([portPt('GPS1'), V(-0.010, 0.2725, -0.059), V(-0.007, 0.285, -0.060), V(-0.003, 0.300, -0.050), V(0, 0.3125, -0.038), V(0, YU + 0.0005, -0.035)], C_GR, 8, 0.62, 0.71);
+cable([portPt('TELEM1'), V(0.023, 0.2725, 0.059), V(0.026, 0.287, 0.05), V(0.027, 0.302, 0.02), V(0.025, 0.3135, 0.002), V(0.025, YU + PT + 0.003, 0.0), V(0.025, YU + PT + 0.0055, 0.004)], C_BL, 8, 0.72, 0.81);
+
+const arrows = [];
+for (let i = 0; i < 4; i++) {
+  const mat = new THREE.MeshBasicMaterial({ color: SPIN[i] > 0 ? 0x3d6bff : 0xff6a1a, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const arc = 1.55 * Math.PI, g = new THREE.Group();
+  const tor = new THREE.Mesh(new THREE.TorusGeometry(0.215, 0.0028, 6, 72, arc), mat); tor.rotation.x = -Math.PI / 2; g.add(tor);
+  const tan = V(-Math.sin(arc), 0, -Math.cos(arc));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.026, 14), mat);
+  cone.position.set(0.215 * Math.cos(arc), 0, -0.215 * Math.sin(arc)).addScaledVector(tan, 0.009);
+  cone.quaternion.setFromUnitVectors(Y_AXIS, tan); g.add(cone);
+  const holder = new THREE.Group(); holder.position.copy(armLocal(i, R, 0.312, 0)); if (SPIN[i] < 0) holder.scale.x = -1;
+  holder.add(g); holder.visible = false; rig.add(holder);
+  arrows.push({ holder, g, mat });
+}
+const flowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xff7a3d, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+const flows = [];
+for (let i = 0; i < 4; i++) {
+  const curve = new THREE.CatmullRomCurve3([V(0, 0.243, 0.083), V(0, 0.2435, 0.068), V(0, 0.2445, 0.054), V(0.002, 0.2455, 0.035), V(0, 0.2455, 0.01), armLocal(i, 0.024, 0.2465, 0.006), armLocal(i, 0.040, 0.2475, 0.013), armLocal(i, 0.061, 0.2475, 0.013), armLocal(i, 0.075, 0.2475, 0.018), armLocal(i, 0.10, 0.243, 0.024), armLocal(i, 0.125, YA - 0.011, 0.0225), armLocal(i, 0.16, YA - 0.013, 0.012), armLocal(i, 0.215, YA - 0.016, 0), armLocal(i, 0.27, YA - 0.012, 0), armLocal(i, R, 0.278, 0)], false, 'centripetal');
+  const sp = [];
+  for (let k = 0; k < 6; k++) { const s = new THREE.Sprite(flowMat); s.scale.setScalar(0.014); s.visible = false; rig.add(s); sp.push(s); }
+  flows.push({ curve, sp });
+}
+
+/* ---------- labels ---------- */
+const LABELS = [
+  [0, 0.1, 1, 'arm1', null, 'الأذرع الأربع', '4 arms'],
+  [0, 0.1, 1, 'bottom', null, 'الألواح الكربونية', 'Carbon plates'],
+  [0, 0.1, 1, 'leg2', null, 'أرجل الهبوط', 'Landing legs'],
+  [0, 0.1, 1, 'fc', null, 'Pixhawk 6X', 'Pixhawk 6X'],
+  [0, 0.1, 1, 'gps', null, 'GPS M10', 'M10 GPS'],
+  [0, 0.1, 1, 'bat', null, 'بطارية (غير مشمولة)', 'Battery (not included)'],
+  [0, 0.1, 1, 'prop1', null, 'المراوح', 'Props'],
+  ...[0, 1, 2, 3].map(i => [1, 0.05, 0.95, 'arm' + i, armLocal(i, R, 0.31, 0), 'ذراع ' + (i + 1), 'Arm ' + (i + 1)]),
+  [1, 0.32, 0.95, 'arm0', armLocal(0, 0.215, YA - 0.022, 0), 'متحكم السرعة Tekko32', 'Tekko32 ESC'],
+  [1, 0.32, 0.95, 'arm0', armLocal(0, R, YA - 0.02, 0), 'LED WS2812', 'WS2812 LED'],
+  [2, 0.32, 1, 'rail0', null, 'قضيب 10 × 320 مم', 'Slide bar 10 × 320 mm'],
+  [2, 0.15, 1, 'ht1', null, 'حامل وحلقة مطاطية', 'Hanger + rubber ring'],
+  [2, 0.66, 1, 'plat', null, 'لوح المنصة', 'Platform board'],
+  [3, 0.12, 1, 'bottom', null, 'اللوح السفلي', 'Bottom plate'],
+  [3, 0.45, 1, 'leg0', null, 'رجل هبوط', 'Landing leg'],
+  [3, 0.76, 1, 'bboard', null, 'لوح البطارية', 'Battery board'],
+  [4, 0.32, 1, 'pdb', null, 'لوحة توزيع الطاقة', 'PDB'],
+  [4, 0.62, 1, 'xh', null, 'حامل XT60', 'XT60 holder'],
+  [4, 0.76, 1, 'pm', null, 'PM02D', 'PM02D'],
+  ...[0, 1, 2, 3].map(i => [5, 0.1 + i * 0.08, 1, 'arm' + i, armLocal(i, R, 0.31, 0), String(i + 1), String(i + 1)]),
+  [5, 0.5, 0.75, 'pdb', armLocal(0, 0.040, 0.2475, 0.013), 'XT30', 'XT30'],
+  [6, 0.08, 0.5, 'top', null, 'اللوح العلوي', 'Top plate'],
+  [6, 0.6, 1, 'fc', V(0, FC_Y0 + FC_H, -0.012), 'Pixhawk 6X · السهم للأمام', 'Pixhawk 6X · arrow forward'],
+  [6, 0.74, 1, 'so0', null, 'فواصل M3×50', 'M3×50 standoffs'],
+  [6, 0.86, 1, 'upper', null, 'لوح التثبيت العلوي', 'Upper mounting board'],
+  [7, 0.12, 1, 'gps', V(0, YU + PT + 0.069, -0.035), 'GPS M10 · السهم للأمام', 'M10 GPS · arrow forward'],
+  [7, 0.5, 1, 'telem', null, 'راديو SiK V3', 'SiK V3 radio'],
+  [8, 0.08, 1, 'fc', portPt('POWER1'), 'POWER1', 'POWER1'],
+  [8, 0.22, 1, 'fc', portPt('IO'), 'I/O PWM OUT · MAIN 1–4', 'I/O PWM OUT · MAIN 1–4'],
+  [8, 0.45, 1, 'fc', portPt('FMU'), 'FMU PWM OUT · AUX 1–4', 'FMU PWM OUT · AUX 1–4'],
+  [8, 0.62, 1, 'fc', portPt('GPS1'), 'GPS1', 'GPS1'],
+  [8, 0.72, 1, 'fc', portPt('TELEM1'), 'TELEM1', 'TELEM1'],
+  [9, 0.14, 1, 'cc', null, 'حاسوب مرافق (اختياري)', 'Companion computer (optional)'],
+  [9, 0.52, 1, 'dcm', null, 'كاميرا عميقة (اختياري)', 'Depth camera (optional)'],
+  [10, 0.12, 1, 'bat', null, 'بطارية 6S', '6S battery'],
+  [10, 0.52, 1, 'strap0', null, 'حزام', 'Strap'],
+  [10, 0.72, 1, 'bat', V(0, 0.247, 0.095), 'XT60 غير موصول', 'XT60 unplugged'],
+  ...[0, 1, 2, 3].map(i => [11, 0.12 + i * 0.1, 1, 'prop' + i, armLocal(i, R, 0.306, 0), `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`, `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`])
+];
+const tagsEl = $('#tags'), linesEl = $('#lines');
+const LBLS = LABELS.map(([step, a, b, pid, pt, ar, en]) => {
+  const el = document.createElement('div'); el.className = 'tag'; tagsEl.append(el);
+  const ln = document.createElementNS(SVGNS, 'line'), dot = document.createElementNS(SVGNS, 'circle');
+  dot.setAttribute('r', '3'); ln.style.display = dot.style.display = 'none'; linesEl.append(ln, dot);
+  return { step, a, b, pid, pt, text: { ar, en }, el, ln, dot, on: false, w: 0, h: 0, x: 0, y: 0, bx: 0, by: 0 };
+});
+function updateLabels(si, u) {
+  const W = stageW, H = stageH, vis = [];
+  for (const L of LBLS) {
+    let show = labelsOn && L.step === si && u >= L.a && u <= L.b && eCur < 0.05;
+    const p = byId[L.pid];
+    if (show && p && p.obj.visible) {
+      tA.copy(L.pt || p.c); p.obj.localToWorld(tA); tA.project(camera);
+      if (tA.z > 1 || tA.z < -1) show = false; else { L.x = (tA.x + 1) / 2 * W; L.y = (1 - tA.y) / 2 * H; }
+    } else show = false;
+    if (show !== L.on) {
+      L.on = show; L.el.style.display = show ? 'block' : 'none'; L.ln.style.display = L.dot.style.display = show ? '' : 'none';
+      if (show) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
+    }
+    if (show) vis.push(L);
+  }
+  for (const L of vis) { const left = L.x < W / 2; L.bx = left ? L.x - 26 - L.w : L.x + 26; L.by = L.y - 36 - L.h / 2; }
+  for (let it = 0; it < 10; it++) {
+    vis.sort((a, b) => a.by - b.by);
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+      const A = vis[i], B = vis[j];
+      const ox = Math.min(A.bx + A.w, B.bx + B.w) - Math.max(A.bx, B.bx) + 8, oy = Math.min(A.by + A.h, B.by + B.h) - Math.max(A.by, B.by) + 5;
+      if (ox > 0 && oy > 0) { A.by -= oy / 2; B.by += oy / 2; }
+    }
+  }
+  for (const L of vis) {
+    L.bx = clamp(L.bx, 6, Math.max(6, W - L.w - 6)); L.by = clamp(L.by, 6, Math.max(6, H - L.h - 60));
+    L.el.style.transform = `translate(${L.bx.toFixed(1)}px,${L.by.toFixed(1)}px)`;
+    const ex = clamp(L.x, L.bx, L.bx + L.w), ey = clamp(L.y, L.by, L.by + L.h);
+    L.ln.setAttribute('x1', L.x.toFixed(1)); L.ln.setAttribute('y1', L.y.toFixed(1)); L.ln.setAttribute('x2', ex.toFixed(1)); L.ln.setAttribute('y2', ey.toFixed(1));
+    L.dot.setAttribute('cx', L.x.toFixed(1)); L.dot.setAttribute('cy', L.y.toFixed(1));
+  }
+}
+
+/* ---------- per-frame effects ---------- */
+const COL = { blue: new THREE.Color(0x3d6bff), green: new THREE.Color(0x30d158), violet: new THREE.Color(0xb388ff), accent: new THREE.Color(0x2a5bff), yellow: new THREE.Color(0xffc400) };
+const tCol = new THREE.Color();
+const spinA = [0, 0, 0, 0];
+const u12 = T => (T - STEPS[12].start) / STEPS[12].dur;
+function hoverAt(T) {
+  const lift = smooth(0.34, 0.68, u12(T)) * 0.5;
+  hoverOn = lift > 0.0001;
+  if (!hoverOn) return 0;
+  const k = lift / 0.5, m = reduced ? 0 : 1;
+  const y = lift + m * Math.sin(clock * 2.1) * 0.01 * k;
+  Ht.set(0, y, 0);
+  tE.set(m * Math.sin(clock * 0.9) * 0.025 * k, m * Math.sin(clock * 0.33) * 0.15 * k, m * Math.cos(clock * 0.7) * 0.02 * k);
+  Hq.setFromEuler(tE);
+  return y;
+}
+function updateEffects(T, si, u, dt) {
+  // wiring reveal
+  for (const c of cables) {
+    const f = clamp((T - c.t0) / Math.max(1e-6, c.t1 - c.t0));
+    c.m.visible = f > 0;
+    if (f > 0) c.m.geometry.setDrawRange(0, Math.ceil(f * c.segs) * 36);
+  }
+  // x-ray
+  let target = manualX ? 1 : 0;
+  if (si === 8) target = Math.max(target, smooth(0, 0.06, u) * (1 - smooth(0.94, 1, u)));
+  xCur += (target - xCur) * Math.min(1, dt * 6);
+  const tr = xCur > 0.003;
+  if (tr !== xrayOn) { xrayOn = tr; for (const m of STRUCT) { m.transparent = tr; m.needsUpdate = true; } }
+  for (const m of STRUCT) { m.opacity = 1 - 0.86 * xCur; m.depthWrite = xCur < 0.5; }
+  for (const c of cables) { c.mat.emissiveIntensity = 0.25 + (isDark() ? 1.1 : 1.5) * xCur; c.tex.offset.x = -clock * 1.3; }
+  // LEDs, GPS LED, flashes
+  const s12 = u12(T);
+  for (let i = 0; i < 4; i++) {
+    let lvl = 0; tCol.setRGB(0, 0, 0);
+    if (s12 > 0.03) { tCol.copy(s12 < 0.12 ? COL.blue : COL.green); lvl = s12 < 0.12 ? 0.6 + 0.4 * Math.sin(clock * 12 + i) : 1; }
+    const lc = ledCables[i];
+    if (s12 <= 0.03 && T > lc.t1 && T < lc.t1 + 0.9) { lvl = Math.sin(Math.PI * (T - lc.t1) / 0.9); tCol.copy(COL.violet); }
+    leds[i].mat.emissive.copy(tCol).multiplyScalar(lvl * 1.6);
+    leds[i].glow.material.color.copy(tCol); leds[i].glow.material.opacity = lvl * 0.9;
+  }
+  const gOn = T >= byId.gps.t1;
+  if (s12 > 0.03) { M.gpsLed.emissive.copy(COL.green); M.gpsLed.emissiveIntensity = 1.5; }
+  else { M.gpsLed.emissive.copy(COL.blue); M.gpsLed.emissiveIntensity = gOn ? ((clock % 1.2) < 0.18 ? 1.6 : 0.2) : 0; }
+  const p1 = si === 1 ? smooth(0.6, 0.7, u) * (1 - smooth(0.9, 0.98, u)) * (0.5 + 0.5 * Math.sin(clock * 8)) : 0;
+  M.armScrew.emissive.copy(COL.accent).multiplyScalar(p1 * 0.9);
+  const p5 = si === 5 ? smooth(0.5, 0.56, u) * (1 - smooth(0.66, 0.72, u)) * (0.5 + 0.5 * Math.sin(clock * 10)) : 0;
+  M.xtFlash.emissive.copy(COL.yellow).multiplyScalar(p5 * 0.8);
+  // props
+  const sf = smooth(0.12, 0.32, s12);
+  for (let i = 0; i < 4; i++) { spinA[i] += SPIN[i] * (1.5 + 30 * sf) * sf * dt; props[i].spin.rotation.y = i * 0.7 + spinA[i]; props[i].disc.material.opacity = 0.5 * smooth(0.3, 1, sf); }
+  M.prop.opacity = 1 - 0.72 * smooth(0.3, 1, sf);
+  M.prop.depthWrite = sf < 0.3;
+  if (plugG) plugG.position.z = -0.006 * smooth(0.02, 0.08, s12);
+  // rotation arrows
+  const av = si === 11 ? smooth(0.5, 0.62, u) : (si === 12 ? 1 - smooth(0.02, 0.16, u) : 0);
+  for (let i = 0; i < 4; i++) { const A = arrows[i]; A.mat.opacity = av * 0.9; A.holder.visible = av > 0.01; A.g.rotation.y += dt * 1.4; }
+  // power flow
+  let f = si === 8 ? smooth(0.82, 0.86, u) * (1 - smooth(0.95, 1, u)) : 0;
+  f = Math.max(f, sf * 0.55);
+  flowMat.opacity = f;
+  for (const fl of flows) fl.sp.forEach((s, k) => { s.visible = f > 0.01; if (s.visible) fl.curve.getPointAt((clock * 0.32 + k / 6) % 1, s.position); });
+}
+
+/* ---------- camera ---------- */
+const aspectK = () => { const a = stageW / Math.max(1, stageH); return a < 1.35 ? Math.pow(1.35 / a, 0.85) : 1; };
+const keyAt = (i, t) => { const k = STEPS[i].cam; return { tx: k.t[0], ty: k.t[1], tz: k.t[2], az: k.az + (reduced ? 0 : 1.3 * t), el: k.el, d: k.d }; };
+function mixK(a, b, w) {
+  const da = (((b.az - a.az) % 360) + 540) % 360 - 180;
+  return { tx: lerp(a.tx, b.tx, w), ty: lerp(a.ty, b.ty, w), tz: lerp(a.tz, b.tz, w), az: a.az + da * w, el: lerp(a.el, b.el, w), d: a.d * Math.pow(b.d / a.d, w) };
+}
+function camState(T) {
+  const i = stepAt(T), t = T - STEPS[i].start;
+  const k = keyAt(i, t);
+  return (i > 0 && t < 1.8) ? mixK(keyAt(i - 1, STEPS[i - 1].dur), k, ease(t / 1.8)) : k;
+}
+function applyCam(k, yExtra = 0) {
+  const az = k.az * D2R, el = k.el * D2R, d = k.d * aspectK(), ty = k.ty + yExtra;
+  controls.target.set(k.tx, ty, k.tz);
+  camera.position.set(k.tx + d * Math.cos(el) * Math.sin(az), ty + d * Math.sin(el), k.tz + d * Math.cos(el) * Math.cos(az));
+}
+const tV2 = V();
+function currentK() {
+  const t = controls.target, rel = tV2.copy(camera.position).sub(t), d = rel.length();
+  return { tx: t.x, ty: t.y, tz: t.z, az: Math.atan2(rel.x, rel.z) / D2R, el: Math.asin(clamp(rel.y / d, -1, 1)) / D2R, d: d / aspectK() };
+}
+function tweenTo(k, dur) { tween = { from: currentK(), to: k, t: 0, dur }; setAuto(false); }
+
+/* ---------- UI ---------- */
+const listEl = $('#list'), track = $('#track'), timeEl = $('#time'), capEl = $('#cap');
+const listItems = STEPS.map((s, i) => {
+  const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('span');
+  b.type = 'button'; n.className = 'n'; n.textContent = String(i + 1); t.className = 't';
+  b.append(n, t); li.append(b); listEl.append(li);
+  b.addEventListener('click', () => { seek(STEPS[i].start + 0.001); setPlaying(true); });
+  return li;
+});
+const segs = STEPS.map(s => { const b = document.createElement('button'); b.type = 'button'; b.className = 'seg'; b.style.flexGrow = String(s.dur); b.append(document.createElement('i')); track.append(b); return b; });
+const segFill = segs.map(() => -1);
+const fmt = t => { const s = Math.floor(t); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function chip(text) { const s = document.createElement('span'); s.className = 'chip' + (/^M\d/.test(text) ? ' m' : ''); s.textContent = text; return s; }
+function renderStep(i) {
+  const s = STEPS[i][lang], u = UI[lang];
+  $('#stepNo').textContent = u.step(i + 1, STEPS.length);
+  $('#stepTitle').textContent = s.title;
+  $('#stepBody').textContent = s.body;
+  $('#parts').replaceChildren(...s.parts.map(chip)); $('#partsBox').hidden = !s.parts.length;
+  $('#screws').replaceChildren(...s.screws.map(chip)); $('#screwsBox').hidden = !s.screws.length;
+  const lg = $('#legend'); lg.replaceChildren();
+  for (const [c, t] of (s.legend || [])) { const li = document.createElement('li'), sw = document.createElement('i'), tx = document.createElement('span'); sw.style.background = c; tx.textContent = t; li.append(sw, tx); lg.append(li); }
+  $('#legendBox').hidden = !s.legend;
+  const nt = $('#note'); nt.textContent = s.note || ''; nt.hidden = !s.note;
+  listItems.forEach((li, j) => { li.classList.toggle('cur', j === i); li.classList.toggle('done', j < i); li.firstChild.setAttribute('aria-current', j === i ? 'step' : 'false'); });
+  segs.forEach((sg, j) => sg.classList.toggle('cur', j === i));
+}
+let capKey = '';
+function updateCap(si, u) {
+  let t = ''; for (const [a, s] of STEPS[si][lang].beats) if (u >= a) t = s;
+  const k = lang + si + t; if (k !== capKey) { capKey = k; capEl.textContent = t; }
+}
+let lastTime = '';
+function updateBar(si, u) {
+  for (let j = 0; j < segs.length; j++) { const w = j < si ? 100 : j > si ? 0 : Math.round(u * 1000) / 10; if (segFill[j] !== w) { segFill[j] = w; segs[j].firstChild.style.width = w + '%'; } }
+  const txt = fmt(T) + ' / ' + fmt(TOTAL); if (txt !== lastTime) { lastTime = txt; timeEl.textContent = txt; }
+}
+function syncPlay() {
+  $('#playPath').setAttribute('d', playing ? 'M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z' : 'M7 4.5v15L19.5 12z');
+  $('#play').setAttribute('aria-label', playing ? UI[lang].pause : UI[lang].play);
+}
+function setPlaying(b) { if (b && T >= TOTAL - 0.01) T = 0; playing = b; syncPlay(); }
+function seek(t) { T = clamp(t, 0, TOTAL); }
+function setAuto(b) { autoCam = b; $('#auto').setAttribute('aria-pressed', String(b)); if (b) tween = null; }
+function go(dir) {
+  const si = stepAt(T), t = T - STEPS[si].start;
+  let j = si + dir; if (dir < 0 && t > 1.2) j = si;
+  seek(STEPS[clamp(j, 0, STEPS.length - 1)].start + 0.001); setPlaying(true);
+}
+$('#play').addEventListener('click', () => setPlaying(!playing));
+$('#prev').addEventListener('click', () => go(-1));
+$('#next').addEventListener('click', () => go(1));
+const SPEEDS = [0.5, 1, 1.5, 2];
+$('#speed').addEventListener('click', e => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; e.currentTarget.textContent = speed + '×'; });
+$('#lbl').addEventListener('click', e => { labelsOn = !labelsOn; e.currentTarget.setAttribute('aria-pressed', String(labelsOn)); });
+$('#xray').addEventListener('click', e => { manualX = !manualX; e.currentTarget.setAttribute('aria-pressed', String(manualX)); });
+$('#explode').addEventListener('input', e => { eTarget = Number(e.target.value) / 100; });
+$('#auto').addEventListener('click', () => setAuto(!autoCam));
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => {
+  const cur = currentK(), v = b.dataset.v, ty = 0.26 + (hoverOn ? Ht.y : 0);
+  const k = v === 'front' ? { az: 180, el: 10, d: 1.3 } : v === 'top' ? { az: 180, el: 86, d: 1.6 } : { az: 90, el: 8, d: 1.3 };
+  tweenTo(Object.assign({ tx: 0, ty, tz: 0 }, k), 0.9); void cur;
+}));
+$('#langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('x650-lang', lang); } catch (e) { /* storage unavailable */ } applyLang(); });
+let scrubbing = false;
+function scrubAt(x) {
+  const rtl = root.dir === 'rtl', first = segs[0].getBoundingClientRect(), lastR = segs[segs.length - 1].getBoundingClientRect();
+  if (!rtl && x <= first.left) return seek(0);
+  if (rtl && x >= first.right) return seek(0);
+  for (let i = 0; i < segs.length; i++) {
+    const r = segs[i].getBoundingClientRect();
+    if (x >= r.left - 1.5 && x <= r.right + 1.5) { const f = rtl ? (r.right - x) / r.width : (x - r.left) / r.width; return seek(STEPS[i].start + clamp(f) * STEPS[i].dur); }
+  }
+  if ((!rtl && x >= lastR.right) || (rtl && x <= lastR.left)) seek(TOTAL - 0.001);
+}
+track.addEventListener('pointerdown', e => { scrubbing = true; track.setPointerCapture(e.pointerId); scrubAt(e.clientX); });
+track.addEventListener('pointermove', e => { if (scrubbing) scrubAt(e.clientX); });
+track.addEventListener('pointerup', () => { scrubbing = false; });
+track.addEventListener('pointercancel', () => { scrubbing = false; });
+segs.forEach((b, i) => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seek(STEPS[i].start + 0.001); setPlaying(true); } }));
+document.addEventListener('keydown', e => {
+  const tg = e.target && e.target.tagName;
+  if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+  if (e.key === ' ' && tg !== 'BUTTON') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const fwd = (e.key === 'ArrowRight') !== (root.dir === 'rtl'); go(fwd ? 1 : -1); }
+});
+controls.addEventListener('start', () => { tween = null; setAuto(false); });
+
+// hover tooltips and click-to-focus
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tipEl = $('#tip');
+let lastPick = 0, downAt = null;
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(pickables, false);
+  for (const h of hits) {
+    const p = byId[h.object.userData.pid];
+    if (!p || !p.obj.visible) continue;
+    const inf = INFO[p.info][lang === 'ar' ? 0 : 1];
+    $('#tipN').textContent = p.info === 'screw' ? `${inf[0]} ${p.size}` : inf[0];
+    $('#tipS').textContent = inf[1];
+    tipEl.hidden = false;
+    const sr = stage.getBoundingClientRect(), tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    const x = clamp(ev.clientX - sr.left + 14, 6, sr.width - tw - 6), y = clamp(ev.clientY - sr.top - th - 12, 6, sr.height - th - 6);
+    tipEl.style.transform = `translate(${x}px,${y}px)`;
+    return p;
+  }
+  tipEl.hidden = true; return null;
+}
+canvas.addEventListener('pointermove', ev => { if (ev.buttons) { tipEl.hidden = true; return; } const n = performance.now(); if (n - lastPick < 45) return; lastPick = n; pick(ev); });
+canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; });
+canvas.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
+canvas.addEventListener('pointerup', ev => {
+  if (downAt && Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) < 5 && ev.pointerType === 'mouse') {
+    const p = pick(ev);
+    if (p) { const c = p.obj.localToWorld(p.c.clone()), cur = currentK(); tweenTo({ tx: c.x, ty: c.y, tz: c.z, az: cur.az, el: cur.el, d: Math.min(cur.d, 0.75) }, 0.7); }
+  }
+  downAt = null;
+});
+
+function applyLang() {
+  const u = UI[lang];
+  root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('#sub').textContent = u.sub;
+  const lb = $('#langBtn'); lb.textContent = u.lang; lb.setAttribute('aria-label', u.langAria); lb.lang = lang === 'ar' ? 'en' : 'ar';
+  $('#partsH').textContent = u.parts; $('#screwsH').textContent = u.screws; $('#legendH').textContent = u.legend;
+  $('#foot').textContent = u.foot; $('#hint').textContent = u.hint; $('#srcL').textContent = u.src;
+  listEl.setAttribute('aria-label', u.steps);
+  listItems.forEach((li, i) => { li.querySelector('.t').textContent = STEPS[i][lang].title; });
+  segs.forEach((b, i) => b.setAttribute('aria-label', `${i + 1}. ${STEPS[i][lang].title}`));
+  $('#prev').setAttribute('aria-label', u.prev); $('#next').setAttribute('aria-label', u.next);
+  $('#lbl').textContent = u.labels; $('#xray').textContent = u.xray; $('#expL').textContent = u.explode; $('#auto').textContent = u.auto;
+  document.querySelectorAll('#views button').forEach(b => { b.textContent = u[b.dataset.v]; });
+  $('#speed').setAttribute('aria-label', u.speed); $('#bar').setAttribute('aria-label', u.bar);
+  canvas.setAttribute('aria-label', u.canvas);
+  syncPlay();
+  for (const L of LBLS) { const t = L.text[lang]; L.el.textContent = t; L.el.dir = /[؀-ۿ]/.test(t) ? 'rtl' : 'ltr'; L.on = false; L.el.style.display = 'none'; L.ln.style.display = L.dot.style.display = 'none'; }
+  capKey = '';
+  if (curStep >= 0) renderStep(curStep);
+  drawDecal();
+}
+function applyTheme() {
+  const th = theme();
+  scene.background = new THREE.Color(th.stage); scene.fog.color.set(th.stage);
+  shadowMat.opacity = th.shadow; hemi.color.set(th.sky); hemi.groundColor.set(th.ground); hemi.intensity = th.hemi;
+  const bl = isDark() ? THREE.AdditiveBlending : THREE.NormalBlending;
+  flowMat.blending = bl; for (const l of leds) l.glow.material.blending = bl;
+  drawMat(); drawDecal();
+}
+new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+if (mq.addEventListener) mq.addEventListener('change', applyTheme);
+const ro = new ResizeObserver(() => {
+  stageW = Math.max(1, stage.clientWidth); stageH = Math.max(1, stage.clientHeight);
+  renderer.setSize(stageW, stageH, false); camera.aspect = stageW / stageH; camera.updateProjectionMatrix();
+  linesEl.setAttribute('viewBox', `0 0 ${stageW} ${stageH}`);
+});
+ro.observe(stage);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const x of textTex) { x.draw(x.c.getContext('2d'), x.c.width, x.c.height); x.t.needsUpdate = true; } drawDecal(); });
+
+applyTheme(); applyLang();
+stageW = Math.max(1, stage.clientWidth); stageH = Math.max(1, stage.clientHeight);
+renderer.setSize(stageW, stageH, false); camera.aspect = stageW / stageH; camera.updateProjectionMatrix();
+
+/* ---------- loop ---------- */
+function frame(now) {
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; clock += dt;
+  if (playing && !scrubbing) { T += dt * speed; if (T >= TOTAL) { T = TOTAL; playing = false; syncPlay(); } }
+  const si = stepAt(T), u = clamp((T - STEPS[si].start) / STEPS[si].dur);
+  if (si !== curStep) { curStep = si; renderStep(si); }
+  eCur += (eTarget - eCur) * Math.min(1, dt * 8);
+  const hy = hoverAt(T);
+  for (const p of parts) pose(p, T, eCur);
+  rig.position.copy(hoverOn ? Ht : ZERO); rig.quaternion.copy(hoverOn ? Hq : IDQ); rig.visible = eCur < 0.04;
+  updateEffects(T, si, u, dt);
+  if (tween) { tween.t += dt; applyCam(mixK(tween.from, tween.to, ease(clamp(tween.t / tween.dur)))); if (tween.t >= tween.dur) tween = null; }
+  else if (autoCam) applyCam(camState(T), si === 12 ? hy * 0.8 : 0);
+  controls.update();
+  scene.updateMatrixWorld();
+  renderer.render(scene, camera);
+  updateLabels(si, u); updateCap(si, u); updateBar(si, u);
+  requestAnimationFrame(frame);
+}
+syncPlay();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
