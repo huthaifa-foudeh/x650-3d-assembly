@@ -37,20 +37,3 @@ An interactive 3D animation that walks through assembling the **Holybro X650 dev
 ## Run it locally
 
 Open `index.html` in a browser. The page loads three.js r128 from jsDelivr, so it needs an internet connection.
-
----
-
-<div dir="rtl">
-
-## دليل تجميع X650 ثلاثي الأبعاد
-
-رسم متحرك ثلاثي الأبعاد يشرح تجميع طائرة **Holybro X650** مع وحدة التحكم **Pixhawk 6X** خطوة بخطوة، بالعربية والإنجليزية.
-
-- 13 خطوة، من محتويات العدة حتى التحويم.
-- القطع ومقاسات البراغي في كل خطوة.
-- توصيل Pixhawk 6X حسب دليل PX4.
-- ترقيم المحركات واتجاه دورانها، وعرض مفكك، وعرض للأسلاك.
-
-هذا رسم توضيحي مبسّط، وليس نموذجاً هندسياً دقيقاً. المواضع الدقيقة للثقوب والبراغي موجودة في دليل التجميع الرسمي من Holybro.
-
-</div>
