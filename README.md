@@ -6,7 +6,8 @@ An interactive 3D animation that walks through assembling the **Holybro X650 dev
 
 ## What it shows
 
-- 13 steps, from the kit contents on the bench to a hover test
+- 14 steps, from the kit contents on the bench to a hover test
+- PX4 setup before the props go on: firmware, airframe, actuator mapping, sensor, radio and ESC calibration, and a motor test
 - The parts and screw sizes used in each step
 - Pixhawk 6X wiring, as in PX4's wiring guide:
   - PM02D power module → `POWER1` (6-wire cable)
