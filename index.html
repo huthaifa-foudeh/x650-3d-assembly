@@ -317,6 +317,15 @@ const STEPS = [
       parts: ['6S LiPo battery (not included)', '2 straps'], screws: [],
       note: 'With a 10000 mAh pack, the extra payload is about 3.1 kg.',
       beats: [[0, 'Battery under the battery board'], [0.45, 'Cinch both straps'], [0.72, 'Leave the XT60 unplugged for now']] } },
+  { dur: 9, cam: { t: [0, 0.3, 0], az: 165, el: 38, d: 1.1 },
+    ar: { title: 'الـ Firmware والمعايرة', body: 'قبل تركيب المراوح، صِل وحدة Pixhawk 6X بـ QGroundControl عبر USB. ثبّت firmware الـ PX4، واختر هيكل Quadrotor X، واربط مخارج MAIN 1–4 بالمحركات 1–4 في صفحة Actuators. بعدها عاير الحساسات والريموت ومتحكمات السرعة، وافحص كل محرك في اختبار المحركات.',
+      parts: ['firmware الـ PX4', 'الهيكل: Quadrotor X', 'Actuators: MAIN 1–4 ← M1–M4', 'البوصلة والجايرو والتسارع ومستوى الأفق', 'الريموت وأوضاع الطيران', 'معايرة متحكمات السرعة', 'اختبار المحركات', 'البطارية: 6S'], screws: [],
+      note: 'انزع المراوح أثناء معايرة متحكمات السرعة واختبار المحركات. وأعد معايرة البوصلة بعد أي تغيير في الأسلاك أو الحمولة.',
+      beats: [[0, 'صِل Pixhawk 6X بـ QGroundControl عبر USB'], [0.2, 'الـ firmware والهيكل'], [0.45, 'معايرة الحساسات والريموت'], [0.7, 'معايرة متحكمات السرعة واختبار المحركات، دون مراوح']] },
+    en: { title: 'Firmware and calibration', body: 'Before the props go on, connect the Pixhawk 6X to QGroundControl over USB. Install the PX4 firmware, pick the Quadrotor X airframe and map MAIN 1–4 to motors 1–4 under Actuators. Then calibrate the sensors, the radio and the ESCs, and check every motor in the motor test.',
+      parts: ['PX4 firmware', 'Airframe: Quadrotor X', 'Actuators: MAIN 1–4 → M1–M4', 'Compass, gyro, accelerometer, level horizon', 'Radio and flight modes', 'ESC calibration', 'Motor test', 'Battery: 6S'], screws: [],
+      note: 'Props off for the ESC calibration and the motor test. Calibrate the compass again after any change to the wiring or payload.',
+      beats: [[0, 'Pixhawk 6X to QGroundControl over USB'], [0.2, 'Firmware and airframe'], [0.45, 'Sensor and radio calibration'], [0.7, 'ESC calibration and motor test, props off']] } },
   { dur: 8, cam: { t: [0, 0.29, 0], az: 155, el: 55, d: 1.65 },
     ar: { title: 'المراوح في النهاية', body: 'ركّب المراوح فقط بعد المعايرة وفحص اتجاه دوران المحركات. في ترتيب Quad X في PX4، يدور المحركان 1 و2 عكس عقارب الساعة، ويدور المحركان 3 و4 مع عقارب الساعة.',
       parts: ['4 مراوح Gemfan 1555 (اثنتان CW واثنتان CCW)'], screws: [],
@@ -969,7 +978,7 @@ fly('dcm', buildDCM(), 'dcm', 9, 0.48, 0.86, { slot: [-0.62, 1.52], appr: V(0, 0
 fly('bat', buildBattery(), 'bat', 10, 0.06, 0.42, { slot: [-0.02, 0.80], appr: V(0, -1, 0), adist: 0.08, ex: V(0, -0.22, 0) });
 [-1, 1].forEach((sz, k) => spawn('strap' + k, buildStrap(), 'strap', V(0, 0.17925, sz * 0.05), null, 10, 0.45 + k * 0.1, 0.6 + k * 0.1, { axis: V(0, -1, 0), adist: 0.03, ex: V(0, -0.22, 0) }));
 const PROP_SLOTS = [[0.43, 0.82], [0.86, 0.82], [0.43, 1.25], [0.86, 1.25]];
-for (let i = 0; i < 4; i++) fly('prop' + i, buildProp(i), 'prop', 11, 0.06 + i * 0.1, 0.32 + i * 0.1, { slot: PROP_SLOTS[i], adist: 0.06, ex: armDir(i).multiplyScalar(0.1).add(V(0, 0.12, 0)) });
+for (let i = 0; i < 4; i++) fly('prop' + i, buildProp(i), 'prop', 12, 0.06 + i * 0.1, 0.32 + i * 0.1, { slot: PROP_SLOTS[i], adist: 0.06, ex: armDir(i).multiplyScalar(0.1).add(V(0, 0.12, 0)) });
 
 /* ---------- wiring, rotation arrows, power flow (move with the drone) ---------- */
 const rig = new THREE.Group(); scene.add(rig);
@@ -1052,7 +1061,7 @@ const LABELS = [
   [10, 0.12, 1, 'bat', null, 'بطارية 6S', '6S battery'],
   [10, 0.52, 1, 'strap0', null, 'حزام', 'Strap'],
   [10, 0.72, 1, 'bat', V(0, 0.247, 0.095), 'XT60 غير موصول', 'XT60 unplugged'],
-  ...[0, 1, 2, 3].map(i => [11, 0.12 + i * 0.1, 1, 'prop' + i, armLocal(i, R, 0.306, 0), `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`, `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`])
+  ...[0, 1, 2, 3].map(i => [12, 0.12 + i * 0.1, 1, 'prop' + i, armLocal(i, R, 0.306, 0), `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`, `M${i + 1} ${SPIN[i] > 0 ? '↺' : '↻'}`])
 ];
 const tagsEl = $('#tags'), linesEl = $('#lines');
 const LBLS = LABELS.map(([step, a, b, pid, pt, ar, en]) => {
@@ -1098,7 +1107,7 @@ function updateLabels(si, u) {
 const COL = { blue: new THREE.Color(0x3d6bff), green: new THREE.Color(0x30d158), violet: new THREE.Color(0xb388ff), accent: new THREE.Color(0x2a5bff), yellow: new THREE.Color(0xffc400) };
 const tCol = new THREE.Color();
 const spinA = [0, 0, 0, 0];
-const u12 = T => (T - STEPS[12].start) / STEPS[12].dur;
+const u12 = T => (T - STEPS[13].start) / STEPS[13].dur;
 function hoverAt(T) {
   const lift = smooth(0.34, 0.68, u12(T)) * 0.5;
   hoverOn = lift > 0.0001;
@@ -1149,7 +1158,7 @@ function updateEffects(T, si, u, dt) {
   M.prop.depthWrite = sf < 0.3;
   if (plugG) plugG.position.z = -0.006 * smooth(0.02, 0.08, s12);
   // rotation arrows
-  const av = si === 11 ? smooth(0.5, 0.62, u) : (si === 12 ? 1 - smooth(0.02, 0.16, u) : 0);
+  const av = si === 12 ? smooth(0.5, 0.62, u) : (si === 13 ? 1 - smooth(0.02, 0.16, u) : 0);
   for (let i = 0; i < 4; i++) { const A = arrows[i]; A.mat.opacity = av * 0.9; A.holder.visible = av > 0.01; A.g.rotation.y += dt * 1.4; }
   // power flow
   let f = si === 8 ? smooth(0.82, 0.86, u) * (1 - smooth(0.95, 1, u)) : 0;
@@ -1358,7 +1367,7 @@ function frame(now) {
   rig.position.copy(hoverOn ? Ht : ZERO); rig.quaternion.copy(hoverOn ? Hq : IDQ); rig.visible = eCur < 0.04;
   updateEffects(T, si, u, dt);
   if (tween) { tween.t += dt; applyCam(mixK(tween.from, tween.to, ease(clamp(tween.t / tween.dur)))); if (tween.t >= tween.dur) tween = null; }
-  else if (autoCam) applyCam(camState(T), si === 12 ? hy * 0.8 : 0);
+  else if (autoCam) applyCam(camState(T), si === 13 ? hy * 0.8 : 0);
   controls.update();
   scene.updateMatrixWorld();
   renderer.render(scene, camera);
